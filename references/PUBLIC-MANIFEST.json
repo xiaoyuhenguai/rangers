@@ -1,0 +1,188 @@
+{
+ "out": "rangers-public",
+ "files": {
+  "references/methodology/api-authz.md": {
+   "removed": 0
+  },
+  "references/methodology/business-logic-scenarios.md": {
+   "removed": 4
+  },
+  "references/methodology/chain-correlation.md": {
+   "removed": 4
+  },
+  "references/methodology/client-file-business.md": {
+   "removed": 0
+  },
+  "references/methodology/cmdi-waf-bypass.md": {
+   "removed": 6
+  },
+  "references/methodology/container-escape.md": {
+   "removed": 5
+  },
+  "references/methodology/csrf-waf-bypass.md": {
+   "removed": 2
+  },
+  "references/methodology/default-credentials.md": {
+   "removed": 4
+  },
+  "references/methodology/dual-session-differential.md": {
+   "removed": 4
+  },
+  "references/methodology/freeattack-templates.md": {
+   "removed": 0
+  },
+  "references/methodology/http-protocol.md": {
+   "removed": 0
+  },
+  "references/methodology/hypothesis-disproof-discipline.md": {
+   "removed": 10
+  },
+  "references/methodology/injection-server.md": {
+   "removed": 1
+  },
+  "references/methodology/java-code-audit.md": {
+   "removed": 0
+  },
+  "references/methodology/knowledge-records.md": {
+   "removed": 0
+  },
+  "references/methodology/lfi-waf-bypass.md": {
+   "removed": 3
+  },
+  "references/methodology/mobile-dynamic-validation.md": {
+   "removed": 0
+  },
+  "references/methodology/php-code-audit.md": {
+   "removed": 5
+  },
+  "references/methodology/php-deserialization.md": {
+   "removed": 0
+  },
+  "references/methodology/recon-fingerprints.md": {
+   "removed": 0
+  },
+  "references/methodology/ssrf-lateral-cloud.md": {
+   "removed": 27
+  },
+  "references/methodology/ssti-waf-bypass.md": {
+   "removed": 2
+  },
+  "references/methodology/upload-waf-bypass.md": {
+   "removed": 1
+  },
+  "references/methodology/verification-multi-evidence.md": {
+   "removed": 4
+  },
+  "references/methodology/version-fingerprints.md": {
+   "removed": 0
+  },
+  "references/methodology/waf-bypass.md": {
+   "removed": 32
+  },
+  "references/methodology/xss-waf-bypass.md": {
+   "removed": 0
+  },
+  "references/methodology/xxe-waf-bypass.md": {
+   "removed": 5
+  },
+  "references/report/butian-submission-template.md": {
+   "removed": 0
+  },
+  "references/report/recon-summary-template.md": {
+   "removed": 0
+  },
+  "references/report/site-brief-template.md": {
+   "removed": 0
+  }
+ },
+ "skipped": [
+  "references/agent-p0-implementation.md",
+  "references/agent-stall-intervention.md",
+  "references/cyberstrike-desredteam-review-20260919.md",
+  "references/default-credentials/web-panels.txt",
+  "references/default-credentials/国内防火墙默认密码.txt",
+  "references/default-credentials/设备默认口令.txt",
+  "references/knowledge/01-sql-injection.md",
+  "references/knowledge/02-xss.md",
+  "references/knowledge/03-ssti.md",
+  "references/knowledge/04-command-injection.md",
+  "references/knowledge/05-ssrf.md",
+  "references/knowledge/06-xxe.md",
+  "references/knowledge/07-path-traversal.md",
+  "references/knowledge/08-file-upload.md",
+  "references/knowledge/09-auth.md",
+  "references/knowledge/10-deserialization.md",
+  "references/knowledge/11-idor.md",
+  "references/knowledge/12-csrf.md",
+  "references/knowledge/13-info-disclosure.md",
+  "references/knowledge/14-mobile-android.md",
+  "references/knowledge/15-prompt-injection.md",
+  "references/knowledge/16-apk-unpacking.md",
+  "references/knowledge/CLASSIFICATION.md",
+  "references/knowledge-records/api-object-id-bola.json",
+  "references/knowledge-records/auth-bypass-403-route.json",
+  "references/knowledge-records/biz-coupon-abuse.json",
+  "references/knowledge-records/biz-price-tamper.json",
+  "references/knowledge-records/biz-workflow-skip.json",
+  "references/knowledge-records/cmdi-command-sinks.json",
+  "references/knowledge-records/cors-trusted-origin-reflection.json",
+  "references/knowledge-records/csrf-state-change.json",
+  "references/knowledge-records/csv-formula-injection.json",
+  "references/knowledge-records/default-credential-login.json",
+  "references/knowledge-records/dependency-confusion.json",
+  "references/knowledge-records/docker-api-exposed.json",
+  "references/knowledge-records/elasticsearch-noauth.json",
+  "references/knowledge-records/email-header-injection.json",
+  "references/knowledge-records/graphql-introspection-abuse.json",
+  "references/knowledge-records/host-header-poisoning-reset.json",
+  "references/knowledge-records/http-parameter-pollution.json",
+  "references/knowledge-records/jndi-injection.json",
+  "references/knowledge-records/jwt-token-alg-abuse.json",
+  "references/knowledge-records/k8s-api-exposed.json",
+  "references/knowledge-records/laravel-debug-suite.json",
+  "references/knowledge-records/lfi-path-params.json",
+  "references/knowledge-records/mobile-backup-enabled.json",
+  "references/knowledge-records/mobile-deeplink-exposure.json",
+  "references/knowledge-records/mobile-exported-component.json",
+  "references/knowledge-records/mobile-insecure-storage.json",
+  "references/knowledge-records/mobile-ssl-pinning-missing.json",
+  "references/knowledge-records/mobile-webview-jsbridge.json",
+  "references/knowledge-records/nginx-rewrite-rce.json",
+  "references/knowledge-records/nosql-injection.json",
+  "references/knowledge-records/open-redirect-param.json",
+  "references/knowledge-records/prototype-pollution-json.json",
+  "references/knowledge-records/README.md",
+  "references/knowledge-records/redis-noauth.json",
+  "references/knowledge-records/request-smuggling-frontend.json",
+  "references/knowledge-records/scm-metadata-leak.json",
+  "references/knowledge-records/spring-actuator-info-disclosure.json",
+  "references/knowledge-records/spring-cloud-gateway-rce.json",
+  "references/knowledge-records/ssrf-proxy-image-loader.json",
+  "references/knowledge-records/ssrf-url-param-oast.json",
+  "references/knowledge-records/ssti-template-params.json",
+  "references/knowledge-records/type-juggling-php.json",
+  "references/knowledge-records/upload-insecure.json",
+  "references/knowledge-records/web-cache-deception.json",
+  "references/knowledge-records/weblogic-deserialization-rce.json",
+  "references/knowledge-records/websocket-security.json",
+  "references/knowledge-records/wordpress-xmlrpc-abuse.json",
+  "references/knowledge-records/xss-reflected-params.json",
+  "references/knowledge-records/xxe-xml-sink.json",
+  "references/playbooks/auth-bypass-403.toml",
+  "references/playbooks/business-logic-price-tamper.toml",
+  "references/playbooks/cmdi-oast.toml",
+  "references/playbooks/csrf-token-missing.toml",
+  "references/playbooks/deserialization-gadget.toml",
+  "references/playbooks/file-upload-bypass.toml",
+  "references/playbooks/idor-bola.toml",
+  "references/playbooks/info-disclosure-metadata.toml",
+  "references/playbooks/path-traversal-lfi.toml",
+  "references/playbooks/prompt-injection.toml",
+  "references/playbooks/sqli-error-based.toml",
+  "references/playbooks/ssrf-oast.toml",
+  "references/playbooks/ssti-reflection.toml",
+  "references/playbooks/xss-reflected.toml",
+  "references/playbooks/xxe-oast.toml"
+ ],
+ "removed_lines": 119
+}

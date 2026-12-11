@@ -1,0 +1,130 @@
+# 手写被动规则 —— 只保留**导入语料没有**的检查项, 避免同一条流量被打两遍备注。
+#
+# 现成规则（搬运自 Burp 插件, 276 条: 233 条产品指纹 + 43 条提取规则）在
+# `imported-mingdong.toml`, 由 `tools/import_passive_rules.py` 生成, 不要手改。
+#
+# 本文件专收"实战细节"类的缺口: JSON 请求体识别、ID 类参数、跳转参数、
+# CORS 通配+凭据、危险方法、报错/堆栈泄露、GraphQL/Actuator/Git 配置暴露、
+# Server 版本暴露。结论仍然必须走 finding + 证据门禁, 这里只打备注。
+
+# ---- 请求特征（决定下一步测什么） ------------------------------------------
+
+[[rules]]
+id = "json-request-body"
+name = "JSON 请求体"
+category = "请求线索"
+severity = "info"
+scope = "request"
+regex = '(?i)content-type:\s*application/json'
+
+[[rules]]
+id = "json-nested-body"
+name = "嵌套 JSON 体"
+category = "请求线索"
+severity = "info"
+scope = "request"
+regex = '(?s)\{\s*"[^"]+"\s*:\s*\{'
+notes = "嵌套 JSON 的参数在 json_path 里, 测 SQLi 时按叶子节点逐变异"
+
+[[rules]]
+id = "id-like-param"
+name = "ID 类参数"
+category = "请求线索"
+severity = "info"
+scope = "request"
+regex = '(?i)[?&](id|uid|userid|user_id|orderid|docid|pid|cid)='
+notes = "越权优先看这些参数: 同身份换对象 ID 之外, 还要看整体 ID 是否自增/可枚举"
+
+[[rules]]
+id = "redirect-param"
+name = "跳转类参数"
+category = "请求线索"
+severity = "low"
+scope = "request"
+regex = '(?i)[?&](url|redirect|redirect_uri|next|return|goto|target|continue)='
+
+# ---- 配置风险 ---------------------------------------------------------------
+
+[[rules]]
+id = "cors-wildcard-credentialed"
+name = "CORS 通配且允许凭据"
+category = "配置风险"
+severity = "medium"
+scope = "response"
+all_of = ['access-control-allow-origin: *', 'access-control-allow-credentials: true']
+
+[[rules]]
+id = "unsafe-http-method"
+name = "允许危险方法"
+category = "配置风险"
+severity = "low"
+scope = "response"
+regex = '(?im)^allow:.{0,120}(?:put|delete|trace)'
+
+[[rules]]
+id = "server-version-leak"
+name = "Server 版本暴露"
+category = "配置风险"
+severity = "info"
+scope = "response"
+regex = '(?im)^server:\s*[A-Za-z0-9._-]+[ /][\d.]+'
+
+# ---- 信息泄露 ---------------------------------------------------------------
+
+[[rules]]
+id = "spring-actuator"
+name = "Spring Actuator"
+category = "信息泄露"
+severity = "medium"
+scope = "response"
+all_of = ['"_links"', 'actuator']
+
+[[rules]]
+id = "git-config-leak"
+name = "Git 仓库泄露"
+category = "信息泄露"
+severity = "high"
+scope = "response"
+regex = 'repositoryformatversion\s*=\s*\d'
+
+[[rules]]
+id = "graphql-introspection"
+name = "GraphQL Introspection"
+category = "信息泄露"
+severity = "low"
+scope = "response"
+any_of = ['__schema', '"queryType"']
+
+# ---- 报错 / 堆栈泄露 --------------------------------------------------------
+
+[[rules]]
+id = "sql-error-leak"
+name = "SQL 报错回显"
+category = "报错泄露"
+severity = "medium"
+scope = "response"
+regex = '(?i)(you have an error in your sql syntax|sqlstate\[|ORA-\d{5}|sqlite3\.\w*error|mysqlsyntaxerrorexception)'
+
+[[rules]]
+id = "java-stacktrace"
+name = "Java 堆栈"
+category = "报错泄露"
+severity = "medium"
+scope = "response"
+regex = '(?:java\.lang\.|javax\.servlet\.|\bat [A-Za-z0-9_.$]+\([A-Za-z0-9_]+\.java:\d+\))'
+
+[[rules]]
+id = "python-traceback"
+name = "Python Traceback"
+category = "报错泄露"
+severity = "medium"
+scope = "response"
+any_of = ['Traceback (most recent call last)', 'django.db.utils.', 'werkzeug.debug']
+
+[[rules]]
+id = "php-warning"
+name = "PHP 报错"
+category = "报错泄露"
+severity = "medium"
+scope = "response"
+regex = '(?:Warning|Fatal error|Parse error|Notice)\s*:\s*[^\r\n]{0,80}\.php'

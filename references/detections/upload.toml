@@ -1,0 +1,62 @@
+# 文件上传检测定义 —— 该类**没有执行器** (dag.CLASS_TO_ROLE 无 upload 之外的自动测),
+# 阶梯供 AI 手工测试取用。护栏与 file-upload-bypass playbook 一致:
+# 用无害探针 (RANGERS_PROBE 标记), 不投递可用 webshell; 成功必须能回读/回显才算数。
+[detection]
+class = "upload"
+name = "文件上传 · 类型校验绕过"
+role = "file-agent"
+severity = "high"
+
+[detection.applicable]
+param_kinds = ["form", "json"]
+min_surface = "parameter"
+
+[[detection.depths]]
+id = "content-type"
+notes = "伪造 Content-Type (application/octet-stream / image/png), 看服务端是否只信声明不看内容"
+payloads = [
+  "RANGERS_PROBE.txt",
+  "RANGERS_PROBE.php.txt",
+  "RANGERS_PROBE.png.txt",
+]
+
+[[detection.depths]]
+id = "extension"
+notes = "扩展名大小写/双扩展/尾点尾空格/NULL 截断, 逐项独立测试"
+payloads = [
+  "RANGERS_PROBE.PhP",
+  "RANGERS_PROBE.php.jpg",
+  "RANGERS_PROBE.php.",
+  "RANGERS_PROBE.php%00.jpg",
+  "RANGERS_PROBE.jsp.jpg",
+]
+
+[[detection.depths]]
+id = "magic-bypass"
+notes = "魔数伪造: 以图片头开头、内容为无害探针; 落地后必须回读确认保存的是我们的内容"
+payloads = [
+  "GIF89a;RANGERS_PROBE",
+  "PNG-MAGIC;RANGERS_PROBE",
+  "<?php /*RANGERS_PROBE*/ ?>",
+]
+
+[[detection.depths]]
+id = "path-traversal"
+notes = "文件名路径穿越: 落点是否可控 (能否写到预期目录之外)"
+payloads = [
+  "../../RANGERS_PROBE.txt",
+  "..%2f..%2fRANGERS_PROBE.txt",
+  "....//RANGERS_PROBE.txt",
+]
+
+[detection.verdict]
+technique_map = { content-type = "upload-accepted", extension = "upload-accepted", magic-bypass = "upload-accepted", path-traversal = "upload-accepted" }
+
+# 分支名 → 通用证明类型: 求值器按证明类型分派 (core/validation.VERDICT_KIND_HANDLERS)。
+# `stored-readback` = 上传内容确实落库且可独立回读 (对照响应不含 marker, 且 marker 不
+# 出现在回读请求里 —— 只是把文件名回显不算"内容已存储")。
+[detection.verdict.kinds]
+"upload-accepted" = "stored-readback"
+
+[detection.evidence_contract]
+required = ["pairs", "parameter", "location"]

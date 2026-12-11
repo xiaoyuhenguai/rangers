@@ -1,0 +1,105 @@
+# Rangers 配置模板
+# 用法: 复制成 rangers.toml 放在仓库根 (或 ~/.rangers/config.toml), 填上自己的 api_key。
+#   Windows:  copy rangers.example.toml rangers.toml
+#   Linux/macOS: cp rangers.example.toml rangers.toml
+# 查找顺序: ./rangers.toml > 仓库根 rangers.toml > ~/.rangers/config.toml > 内置默认
+
+[llm]
+default_provider = "deepseek"
+
+[llm.providers.deepseek]
+url = "https://api.deepseek.com"
+api_key = ""                             # 填自己的 key; 留空则回退读环境变量
+api_key_env = "DEEPSEEK_API_KEY"         # 回退方式 (api_key 未填时才生效)
+model = "deepseek-v4-pro"                # 强档: chat/planner/verification/freeattack
+weak_model = "deepseek-flash"            # 中档: domain/意图分类 (官方推荐名, V4.1-Flash)
+
+# 角色分配用 "provider:model" 记法,未列出的角色走 default_provider 的分档逻辑
+[llm.roles]
+planner = "deepseek:deepseek-v4-pro"
+verification = "deepseek:deepseek-v4-pro"
+freeattack = "deepseek:deepseek-v4-pro"
+
+# 换中转站/厂家示例: 换 url + api_key 即可,任意 OpenAI 兼容端点
+# [llm.providers.relay]
+# url = "https://你的中转站/v1"
+# api_key = "sk-xxx"
+# model = "gpt-4o"
+# weak_model = "gpt-4o-mini"
+# 只开 OpenAI Responses API (/responses) 的中转站/新模型: 显式声明协议
+# (Codex 配置里的 wire_api = "responses" 就是这件事; 不写默认走 /chat/completions, 会 404)
+# wire_api = "responses"
+# reasoning_effort = "high"      # 可选: low / medium / high / xhigh
+
+# 涉密评估可整体切本地: 把 default_provider 改成下述 vllm 并取消注释
+# [llm.providers.vllm]
+# url = "http://127.0.0.1:8000/v1"
+# model = "qwen2.5:32b"
+# weak_model = "qwen2.5:14b"
+
+# 运行时目录落点 — 一律用**相对路径** (相对仓库根), 这样整个仓库拷给别人也能直接跑;
+# 想放别的盘就写绝对路径。三项都留空 = 用仓库根下的默认值。
+[paths]
+# workspace = "workspace"     # 各评估工作区 (rangers init 的落点)
+# projects  = "projects"      # 桌面默认项目目录 (临时项目在其 .temp 下)
+# data      = "data"          # 指纹规则集 / CVE 缓存
+
+[proxy]
+# target = "http://127.0.0.1:8080"    # 作用于打目标(观测镜挂这里,如 Burp)
+# outbound = "http://127.0.0.1:7890"  # 作用于联网检索/PoC 拉取
+
+# 外部信息源 cookie (信息收集 / 资产测绘用) — 留空则跳过该源并如实记录
+# 用法: 浏览器登录后随便查一次, 请求头里的 Cookie 整段复制过来 (只读查询, 不做任何写操作)
+# 也可用环境变量: RANGERS_AIZHAN_COOKIE / RANGERS_CHINAZ_COOKIE / RANGERS_RISKBIRD_COOKIE
+[sources.aizhan]        # 爱站: 域名备案信息 / SEO 指标 / 同 IP 反查
+cookie = ""
+
+[sources.chinaz]        # 站长之家: 域名 whois / 子域名查询 / 备案
+cookie = ""
+
+[sources.riskbird]      # 风鸟企业查询: 工商信息 / 分支机构 / 对外投资 / 备案域名 / 小程序 / APP / 软著
+cookie = ""
+
+[ext]
+# 外部工具 (可选, 缺失时对应能力体检报 NOT FOUND, 不静默降级)
+# dirsearch = "python tools/dirsearch/dirsearch.py"
+nmap = "nmap"
+ddddocr = "python -m ddddocr"
+
+# 浏览器 MCP 可选适配器 (JS 渲染/登录态站点补充采集)
+# [browser_mcp]
+# enabled = true
+# command = "npx @playwright/mcp@latest"    # stdio server
+# url = "http://127.0.0.1:8931/mcp"         # 或 HTTP/SSE server (二选一)
+# [browser_mcp.tools]
+# navigate = "navigate"
+# snapshot = "browser_snapshot"
+# click = "browser_click"
+# type = "browser_type"
+# network_requests = "browser_network_requests"
+
+[runtime]
+max_agent_concurrency = 3
+compact_at_tokens = 300000
+compact_at_ratio = 0.7
+fold_midhistory = false
+budget_scope = "workspace"       # workspace 累计; turn 每次用户请求单独计限额
+approval_ttl_minutes = 30
+verify_ssl = false
+# dangerous_path_regex 会覆盖默认的危险路径名单(logout/delete/reset/payment/...)
+# dangerous_path_regex = "(?i)(/logout|/danger)"
+# 每角色单轮步数上限 (§7.1 #9): 键=角色基名(去掉 -agent), 值=上限(0=不限)。
+# 默认空 = 全部不限 (单轮长迭代合法); 需要给分析型角色上紧箍时再配置:
+# roles_steps = { chat = 0, pentest_auto = 40, injection = 20, default = 20 }
+
+# 外部 MCP 联邦 (安装 `pip install -e ".[graph,mcp]"` 后启用)
+# CTF2 首次连接会打开浏览器完成 OAuth;已有 access token 时可用环境变量覆盖登录流程。
+# [[mcp_servers]]
+# name = "ctf2_rangers"
+# enabled = true
+# url = "https://ctf2.dasctf.com/api/ai/v1/mcp"
+# bearer_token_env = "CTF2_AGENT_TOKEN" # 可选; token 不要写进此文件
+# bearer_token_file = ".ctf2-agent-token" # 或从项目根的 gitignored 文件读取
+# allow_tools = ["ctf2_get_practice_challenge", "ctf2_get_environment"] # 可选; 非空时只暴露匹配工具
+# deny_tools = ["*delete*"] # 可选; glob 匹配远端工具名,可禁用破坏性动作
+# timeout = 60

@@ -1,0 +1,2488 @@
+# 由 tools/import_passive_rules.py 从 Burp 插件规则批量生成。
+# 请勿手改: 改源规则后重跑导入；手写规则放 rules.toml。
+
+[[rules]]
+id = "md-001-directory-list"
+name = "Directory List"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Index of /" || resp_body="Directory listing of /" || resp_body="Directory listing for /" || resp_body="[To Parent Directory]" || resp_body="[转到父目录]" || (title=" - /" && resp_body="</A><br></pre><hr></body></html>")'''
+notes = "source: match_rules.yaml #1; category: Fingerprint"
+
+[[rules]]
+id = "md-002-s3-bucket-listing"
+name = "S3 Bucket Listing"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="<ListBucketResult " && resp_body="<?xml "'''
+notes = "source: match_rules.yaml #2; category: Fingerprint"
+
+[[rules]]
+id = "md-003-swagger-ui"
+name = "Swagger UI"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="swagger-ui.css" || resp_body="swagger-ui.js" || title="Swagger UI"'''
+notes = "source: match_rules.yaml #3; category: Fingerprint"
+
+[[rules]]
+id = "md-004-thinkphp-trace-info"
+name = "ThinkPHP Trace Info"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="\"think_page_trace\""'''
+notes = "source: match_rules.yaml #4; category: Fingerprint"
+
+[[rules]]
+id = "md-005-phpinfo"
+name = "phpinfo"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="phpinfo()"'''
+notes = "source: match_rules.yaml #5; category: Fingerprint"
+
+[[rules]]
+id = "md-006-yii-framework-debug-info"
+name = "Yii Framework Debug Info"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="X-Debug-Link"'''
+notes = "source: match_rules.yaml #6; category: Fingerprint"
+
+[[rules]]
+id = "md-007-whoops-error-page"
+name = "Whoops Error Page"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Whoops! There was an error."'''
+notes = "source: match_rules.yaml #7; category: Fingerprint"
+
+[[rules]]
+id = "md-008-metrics"
+name = "Metrics"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''status_code="200" && resp_body="# HELP node_uname_info" && resp_body="# TYPE node_uname_info gauge"'''
+notes = "source: match_rules.yaml #8; category: Fingerprint"
+
+[[rules]]
+id = "md-009-go-pprof"
+name = "Go pprof"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''status_code="200" && resp_body="Types of profiles available:" && resp_body="Profile Descriptions:"'''
+notes = "source: match_rules.yaml #9; category: Fingerprint"
+
+[[rules]]
+id = "md-010-alibaba-druid"
+name = "Alibaba Druid"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title=="druid monitor" || title=="Druid Stat Index"'''
+notes = "source: match_rules.yaml #10; category: Fingerprint"
+
+[[rules]]
+id = "md-011-nacos"
+name = "Nacos"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="codemirror.addone.fullscreen.js"'''
+notes = "source: match_rules.yaml #11; category: Fingerprint"
+
+[[rules]]
+id = "md-012-bitbucket"
+name = "Bitbucket"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="com.atlassian.plugins.atlassian-plugins-webresource-plugin:context-path.context-path" || title="Bitbucket" || (resp_body="/j_atl_security_check" && resp_body="bitbucket.page.login")'''
+notes = "source: match_rules.yaml #12; category: Fingerprint"
+
+[[rules]]
+id = "md-013-centos-web-panel"
+name = "CentOS Web Panel"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="href=\"/login/cwp_theme/original/img/ico/favicon.ico\"" || resp_body="src=\"/login/cwp_theme/original/img/new_logo_small.png\"" || title=="Login | CentOS WebPanel" || title="HTTP Server Test Page powered by CentOS-WebPanel.com" || resp_body="Login | Control WebPanel"'''
+notes = "source: match_rules.yaml #13; category: Fingerprint"
+
+[[rules]]
+id = "md-014-qnap-nas"
+name = "QNAP-NAS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_header="http server" && resp_body="redirect_suffix") || resp_body="/css/qnap-default.css" || resp_body="/redirect.html?count=\"+Math.random()" || resp_body="/indexnas.cgi?counter=" || (resp_body="qnap_hyperlink" && resp_body="QNAP Systems, Inc.</a> All Rights Reserved.")'''
+notes = "source: match_rules.yaml #14; category: Fingerprint"
+
+[[rules]]
+id = "md-015-saltstack"
+name = "SaltStack"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="application/json" && resp_header="CherryPy" && resp_body="clients"'''
+notes = "source: match_rules.yaml #15; category: Fingerprint"
+
+[[rules]]
+id = "md-016-metabase"
+name = "Metabase"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Metabase" && resp_body="window.MetabaseBootstrap"'''
+notes = "source: match_rules.yaml #16; category: Fingerprint"
+
+[[rules]]
+id = "md-017-supervisor"
+name = "Supervisor"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="images/supervisor.gif" || title="Supervisor Status"'''
+notes = "source: match_rules.yaml #17; category: Fingerprint"
+
+[[rules]]
+id = "md-018-clusterengine"
+name = "ClusterEngine"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="ClusterEngine"'''
+notes = "source: match_rules.yaml #18; category: Fingerprint"
+
+[[rules]]
+id = "md-019-jupyter-notebook"
+name = "Jupyter-Notebook"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Jupyter Notebook" || resp_body="<div id=\"ipython-main-app\" class=\"container\">" || resp_body="<div id=\"ipython_notebook\" class=\"nav navbar-brand\">" || resp_body="id=\"jupyter-config-data\""'''
+notes = "source: match_rules.yaml #19; category: Fingerprint"
+
+[[rules]]
+id = "md-020-node-exporter"
+name = "Node-Exporter"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title=="Node Exporter" || (resp_body="<h1>Node Exporter</h1>" && resp_body="metrics")'''
+notes = "source: match_rules.yaml #20; category: Fingerprint"
+
+[[rules]]
+id = "md-021-hfs"
+name = "HFS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Server: HFS" || resp_header="hfs_sid_=" || title="HFS" || resp_body="hfs/\">HttpFileServer" || resp_body="<a href=\"http://www.rejetto.com/hfs/\">HttpFileServer 2.3g</a>"'''
+notes = "source: match_rules.yaml #21; category: Fingerprint"
+
+[[rules]]
+id = "md-022-openstack"
+name = "OpenStack"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="OpenStack Dashboard"'''
+notes = "source: match_rules.yaml #22; category: Fingerprint"
+
+[[rules]]
+id = "md-023-github-enterprise"
+name = "Github-Enterprise"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Set-Cookie: _gh_manage=" || title="GitHub Enterprise"'''
+notes = "source: match_rules.yaml #23; category: Fingerprint"
+
+[[rules]]
+id = "md-024-gitlab"
+name = "GitLab"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="_gitlab_session" || resp_body="gon.default_issues_tracker" || resp_body="content=\"GitLab Community Edition\"" || title="GitLab" || resp_body="content=\"GitLab " || resp_body="<a href=\"https://about.gitlab.com/\">About GitLab" || resp_body="class=\"col-sm-7 brand-holder pull-left\""'''
+notes = "source: match_rules.yaml #24; category: Fingerprint"
+
+[[rules]]
+id = "md-025-laravel-admin"
+name = "laravel-admin"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="vendor/laravel-admin/"'''
+notes = "source: match_rules.yaml #25; category: Fingerprint"
+
+[[rules]]
+id = "md-026-zabbix"
+name = "ZABBIX-监控系统"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="images/general/zabbix.ico" || resp_header="zbx_sessionid" || resp_body="meta name=\"Author\" content=\"Zabbix SIA\""'''
+notes = "source: match_rules.yaml #26; category: Fingerprint"
+
+[[rules]]
+id = "md-027-yapi"
+name = "YAPI"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"YApi" || resp_body="<div id=\"yapi\" style=\"height: 100%;"'''
+notes = "source: match_rules.yaml #27; category: Fingerprint"
+
+[[rules]]
+id = "md-028-jumpserver"
+name = "JUMPSERVER"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Jumpserver" || (resp_body="<a href=\"/users/password/forgot/\">" && resp_body="csrfmiddlewaretoken" && resp_body="<input type=\"password\" class=\"form-control\" name=\"password\" placeholder=\"密码\" required=\"\">")'''
+notes = "source: match_rules.yaml #28; category: Fingerprint"
+
+[[rules]]
+id = "md-029-grafana"
+name = "Grafana"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Grafana" || resp_body="window.grafanabootdata = "'''
+notes = "source: match_rules.yaml #29; category: Fingerprint"
+
+[[rules]]
+id = "md-030-rule"
+name = "若依-管理系统"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/ry-ui.js" || resp_body="/ry-ui.min.js" || resp_body="/js/ry-ui" || title="若依系统" || title="若依管理系统" || resp_body="/ruoyi/js/" || resp_body="/ruoyi/login.js" || (resp_body="load_title" && resp_body="正在加载系统资源，请耐心等待") || resp_body="认证失败，无法访问系统资源" || resp_body="请通过前端地址访问"'''
+notes = "source: match_rules.yaml #30; category: Fingerprint"
+
+[[rules]]
+id = "md-031-jeecgboot"
+name = "JeecgBoot"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="window._CONFIG['imgDomainURL'] = 'http://localhost:8080/jeecg-boot/" || title="Jeecg-Boot" || title="JeecgBoot" || title="Jeecg 快速开发平台" || resp_body="'http://fileview.jeecg.com/onlinePreview'" || (resp_body="滚动条优化 start" && resp_body="load_title" && resp_body="正在加载" && body="请耐心等待")'''
+notes = "source: match_rules.yaml #31; category: Fingerprint"
+
+[[rules]]
+id = "md-032-fastadmin"
+name = "FastAdmin框架"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Copyright © fastadmin.net" || title=="FastAdmin" || resp_body="class=\"navbar-brand\">FastAdmin</a>" || resp_body="<a href=\"/\" class=\"navbar-brand\">FastAdmin</a>" || (title="fastadmin" && (resp_body="<h1>FastAdmin</h1>" || resp_body="fastadmin.net"))'''
+notes = "source: match_rules.yaml #32; category: Fingerprint"
+
+[[rules]]
+id = "md-033-consul-hashicorp"
+name = "Consul-HashiCorp"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title=="Consul by HashiCorp" || (resp_body="/ui/assets/consul-ui" && resp_body="consul-ui/config/environment") || (resp_body="consulHost" && resp_body="consul instance" && resp_body="www.consul.io")'''
+notes = "source: match_rules.yaml #33; category: Fingerprint"
+
+[[rules]]
+id = "md-034-rule"
+name = "亿邮电子邮件系统"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="eYou 邮件系统" || resp_header="eYouWS" || resp_body="cr\">eYouMail" || resp_header="EMPHPSID" || resp_body="content=\"亿邮电子邮件系统" || resp_body="/tpl/login/user/images/dbg.png" || resp_body="var loginssl = document.form_login.login_ssl.value;"'''
+notes = "source: match_rules.yaml #34; category: Fingerprint"
+
+[[rules]]
+id = "md-035-coremail"
+name = "Coremail-邮件系统"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/coremail/common/" || title="Coremail邮件系统" || title="Coremail 电子邮局" || resp_body="action=\"/coremail/index.jsp" || resp_body="fmt_logoAlt: \"Coremail 电子邮件系统"'''
+notes = "source: match_rules.yaml #35; category: Fingerprint"
+
+[[rules]]
+id = "md-036-kubernetes"
+name = "kubernetes"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Kubernetes dashboard" || resp_body="href=\"assets/images/kubernetes-logo.png" || resp_body="<article class=\"post kubernetes" || resp_body="<b>KUBERNETES</b> listening" || resp_body="value=\"kubernetes" || resp_header="realm=\"kubernetes" || title="Kubernetes CI" || ((resp_body="/healthz" || resp_body="/metrics") && resp_body="paths" && resp_header="application/json")'''
+notes = "source: match_rules.yaml #36; category: Fingerprint"
+
+[[rules]]
+id = "md-037-vmware-horizon"
+name = "VMware-Horizon"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="VMware Horizon" || resp_body="href='https://www.vmware.com/go/viewclients'" || resp_body="alt=\"VMware Horizon\">"'''
+notes = "source: match_rules.yaml #37; category: Fingerprint"
+
+[[rules]]
+id = "md-038-f5-bigip"
+name = "F5-BIGIP"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="BIGipServer" || resp_header="X-WA-Info" || resp_header="X-PvInfo" || resp_header="F5_load" || title="BIG-IP&reg;" || resp_header="realm=\"BIG-IP" || resp_header="BIGIP" || resp_header="BIG-IP" || resp_header="MRHSession" || resp_header="LastMRH_Session" || resp_header="f5_fullwt=" || resp_header="f5_ht_shrinked=" || resp_header="mrhshint=" || (resp_body="content=\"F5 Networks, Inc." && title="BIG-IP")'''
+notes = "source: match_rules.yaml #38; category: Fingerprint"
+
+[[rules]]
+id = "md-039-i-doc-view"
+name = "I Doc View 在线文档预览"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="I Doc View"'''
+notes = "source: match_rules.yaml #39; category: Fingerprint"
+
+[[rules]]
+id = "md-040-cherrypy"
+name = "CherryPy"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Server: CherryPy"'''
+notes = "source: match_rules.yaml #40; category: Fingerprint"
+
+[[rules]]
+id = "md-041-harbor"
+name = "HARBOR"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="harbor.app" || title=="Harbor"'''
+notes = "source: match_rules.yaml #41; category: Fingerprint"
+
+[[rules]]
+id = "md-042-openfire"
+name = "Openfire"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="background: transparent url(images/login_logo.gif) no-repeat" || (resp_body="class=\"row justify-content-center\"" && title="Openfire 管理") || title="Openfire Admin Console" || title="Openfire HTTP Binding Service"'''
+notes = "source: match_rules.yaml #42; category: Fingerprint"
+
+[[rules]]
+id = "md-043-werkzeug"
+name = "Werkzeug"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Server: Werkzeug" || resp_body="<p>You should be redirected automatically to target URL:"'''
+notes = "source: match_rules.yaml #43; category: Fingerprint"
+
+[[rules]]
+id = "md-044-docker-product"
+name = "Docker-product"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="X-Docker-Registry-Version" || resp_header="X-Docker: PRODUCTION" || resp_header="X-Docker-Container: nginx" || resp_header="Server: Docker/"'''
+notes = "source: match_rules.yaml #44; category: Fingerprint"
+
+[[rules]]
+id = "md-045-gitbucket"
+name = "GitBucket"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/assets/common/images/gitbucket.png" || resp_header="GitBucket"'''
+notes = "source: match_rules.yaml #45; category: Fingerprint"
+
+[[rules]]
+id = "md-046-jakarta-project"
+name = "Jakarta-Project"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Jakarta Project" || resp_body="alt=\"The Jakarta Project" || resp_body="<a href=\"http://jakarta.apache.org/\">"'''
+notes = "source: match_rules.yaml #46; category: Fingerprint"
+
+[[rules]]
+id = "md-047-vmware-vcenter"
+name = "VMware-vCenter"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="ID_Converter_Welcome" || resp_body="/converter/VMware-Converter-Client.exe" || resp_body="content=\"VMware vCenter"'''
+notes = "source: match_rules.yaml #47; category: Fingerprint"
+
+[[rules]]
+id = "md-048-supervisor-monitoring-system"
+name = "Supervisor-monitoring system"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="images/supervisor.gif" || title="Supervisor Status"'''
+notes = "source: match_rules.yaml #48; category: Fingerprint"
+
+[[rules]]
+id = "md-049-elasticsearch-sql"
+name = "Elasticsearch_SQL"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title=="Elasticsearch-sql client" || resp_body="elasticsearchSqlApp"'''
+notes = "source: match_rules.yaml #49; category: Fingerprint"
+
+[[rules]]
+id = "md-050-spark-jobs"
+name = "Spark-Jobs"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="href=\"/jobs/job?id=" && resp_body="Spark Jobs") || (title="Inceptor" && title="Jobs")'''
+notes = "source: match_rules.yaml #50; category: Fingerprint"
+
+[[rules]]
+id = "md-051-gitblit"
+name = "Gitblit"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title=="Gitblit" || resp_body="<a title=\"gitblit homepage\" href=\"http://gitblit.com/\">"'''
+notes = "source: match_rules.yaml #51; category: Fingerprint"
+
+[[rules]]
+id = "md-052-kingdee-eas"
+name = "kingdee-EAS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="easSessionId" || resp_header="easportal" || resp_header="eassso/login" || resp_body="/eassso/common" || (title="EAS" && title="系统登录")'''
+notes = "source: match_rules.yaml #52; category: Fingerprint"
+
+[[rules]]
+id = "md-053-everything"
+name = "Everything"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="Everything.gif" || resp_body="everything.png") && title=="Everything"'''
+notes = "source: match_rules.yaml #53; category: Fingerprint"
+
+[[rules]]
+id = "md-054-adobe-flex"
+name = "Adobe-Flex"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Adobe Flex" && resp_body="Learn more about Flex at http://flex.org"'''
+notes = "source: match_rules.yaml #54; category: Fingerprint"
+
+[[rules]]
+id = "md-055-thinksns"
+name = "ThinkSNS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="_static/image/favicon.ico" || resp_header="T3_lang" || resp_header="TSV3_lang" || resp_body="Powered by <a href=\"http://www.thinksns.com\">"'''
+notes = "source: match_rules.yaml #55; category: Fingerprint"
+
+[[rules]]
+id = "md-056-opennms"
+name = "OpenNMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="/opennms/login.jsp" || resp_body="/css/gwt-asset.css" || resp_body="OpenNMS&reg; is a registered trademark of" || title="opennms web console" || resp_body="/opennms/index.jsp"'''
+notes = "source: match_rules.yaml #56; category: Fingerprint"
+
+[[rules]]
+id = "md-057-django"
+name = "Django"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="__admin_media_prefix__" || resp_body="csrfmiddlewaretoken"'''
+notes = "source: match_rules.yaml #57; category: Fingerprint"
+
+[[rules]]
+id = "md-058-microsoft-exchange"
+name = "Microsoft-Exchange"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="owaLgnBdy" || resp_body="<!-- owapage = ASP.auth_logon_aspx" || resp_body="/exchweb/bin/auth/owalogon.asp" || resp_header="x-owa-version" || resp_body="/exchweb/bin/auth/owalogon.asp?url=" || resp_body="href=\"/owa/auth/" || resp_body="window.location.replace(\"/owa/\" + window.location.hash);</script></head><body></body>" || resp_body="<meta http-equiv=\"Refresh\" contect=\"0;url=/owa\">" || resp_body="themes/resources/segoeui-semibold.ttf" || title=="Microsoft Outlook Web Access" || resp_body="aria-label=\"Outlook Web App" || title=="Microsoft Outlook Web Access" || resp_header="OutlookSession" || (resp_body=".mouse .owaLogoContainer, .twide .owaLogoContainer" && resp_body="owaLogoContainer") || (resp_body="<div class=\"signInHeader\">Outlook</div>" && resp_body="/owa/") || (resp_body="owapage = ASP.auth_logon_aspx" && resp_body="/owa/" && (resp_body="showPasswordCheck" || resp_body="Outlook"))'''
+notes = "source: match_rules.yaml #58; category: Fingerprint"
+
+[[rules]]
+id = "md-059-elasticsearch"
+name = "Elasticsearch"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_header="application/json" && resp_body="build_hash") || (resp_body="You Know, for Search" && resp_body!="<html") || resp_header="realm=\"ElasticSearch"'''
+notes = "source: match_rules.yaml #59; category: Fingerprint"
+
+[[rules]]
+id = "md-060-kibana"
+name = "Kibana"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Kibana" || resp_body="kbnVersion" || (resp_header="Kbn-Name: kibana" && resp_header="Kbn-Version")'''
+notes = "source: match_rules.yaml #60; category: Fingerprint"
+
+[[rules]]
+id = "md-061-falcon"
+name = "Falcon"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="OpsPlatform" || resp_body="<h3 class=\"font-bold\">OpsPlatform</h3>" || title="OpsPlatform" || resp_body="<h3 class=\"font-bold\">OpsPlatform</h3>" || resp_body="textarea class=\"form-control endpoints"'''
+notes = "source: match_rules.yaml #61; category: Fingerprint"
+
+[[rules]]
+id = "md-062-showdoc"
+name = "ShowDoc"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="ShowDoc"'''
+notes = "source: match_rules.yaml #62; category: Fingerprint"
+
+[[rules]]
+id = "md-063-webmin"
+name = "Webmin"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Login to Webmin" || resp_body="Webmin server on" || resp_body="<thead><tr><td><b>登陆到 Webmin </b></td></tr></thead>" || (title="Webmin" && resp_header="200 Document follows")'''
+notes = "source: match_rules.yaml #63; category: Fingerprint"
+
+[[rules]]
+id = "md-064-turbomail"
+name = "TurboMail"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Powered by TurboMail" || resp_body="wzcon1 clearfix" || title="TurboMail邮件系统" || resp_body="<a href=\http://www.turbomail.org\>Powered by TurboMail</a>" || resp_body="alt=\"TurboMail 电子邮件系统\"/>"'''
+notes = "source: match_rules.yaml #64; category: Fingerprint"
+
+[[rules]]
+id = "md-065-rabbitmq"
+name = "RabbitMQ"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="RabbitMQ Management"'''
+notes = "source: match_rules.yaml #65; category: Fingerprint"
+
+[[rules]]
+id = "md-066-solarwinds-traffic-management"
+name = "SolarWinds - Traffic Management"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="SolarWinds" && title="SolarWinds") || title="SolarWinds Network Management" || resp_body="SolarWinds.css"'''
+notes = "source: match_rules.yaml #66; category: Fingerprint"
+
+[[rules]]
+id = "md-067-gitweb"
+name = "Gitweb"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"gitweb" || resp_body="/gitweb.css" || resp_body="/gitweb.js"'''
+notes = "source: match_rules.yaml #67; category: Fingerprint"
+
+[[rules]]
+id = "md-068-nexus-repository-manager"
+name = "Nexus Repository Manager"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Nexus Repository Manager"'''
+notes = "source: match_rules.yaml #68; category: Fingerprint"
+
+[[rules]]
+id = "md-069-kkfileview"
+name = "kkFileView"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="https://github.com/kekingcn/kkFileView" || title="kkFileView演示首页"'''
+notes = "source: match_rules.yaml #69; category: Fingerprint"
+
+[[rules]]
+id = "md-070-ip-guard"
+name = "IP-guard"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="IP-guard" && resp_body="jsencrypt.js"'''
+notes = "source: match_rules.yaml #70; category: Fingerprint"
+
+[[rules]]
+id = "md-071-jetbrains-teamcity"
+name = "JetBrains TeamCity"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Log in to TeamCity &mdash; TeamCity" || title="License Agreement &mdash; TeamCity"'''
+notes = "source: match_rules.yaml #71; category: Fingerprint"
+
+[[rules]]
+id = "md-072-erp"
+name = "华夏ERP"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="jshERP-boot"'''
+notes = "source: match_rules.yaml #72; category: Fingerprint"
+
+[[rules]]
+id = "md-073-arcgis"
+name = "ArcGIS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="esri.discovery.view" || resp_body="esri.arcgismanager" || (title="Folder:" && resp_body="ArcGIS REST Services Directory") || title=="ArcGIS Server REST API Login"'''
+notes = "source: match_rules.yaml #73; category: Fingerprint"
+
+[[rules]]
+id = "md-074-spring-eureka"
+name = "Spring Eureka"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="eureka/js/wro.js"'''
+notes = "source: match_rules.yaml #74; category: Fingerprint"
+
+[[rules]]
+id = "md-075-rule"
+name = "小鱼易连云视讯管理平台"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title=="云视讯管理平台"'''
+notes = "source: match_rules.yaml #75; category: Fingerprint"
+
+[[rules]]
+id = "md-076-gradio"
+name = "Gradio"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="window.gradio_config"'''
+notes = "source: match_rules.yaml #76; category: Fingerprint"
+
+[[rules]]
+id = "md-077-thinkadmin"
+name = "ThinkAdmin"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="think\\admin\\service\\SystemService" || (resp_body="data-form-loaded=" && resp_body="src=\"/static/plugs/require/require.js\"") || title="ThinkAdmin"'''
+notes = "source: match_rules.yaml #77; category: Fingerprint"
+
+[[rules]]
+id = "md-078-thinkphp"
+name = "ThinkPHP"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="think_lang" || resp_header="thinkphp" || resp_header="think_template" || resp_body="href=\"http://www.thinkphp.cn\">ThinkPHP</a>" || resp_body="/ThinkPHP/Library/Think/" || resp_body="/topthink/framework/src/"'''
+notes = "source: match_rules.yaml #78; category: Fingerprint"
+
+[[rules]]
+id = "md-079-onethink"
+name = "Onethink"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_header="ThinkPHP" && title="Onethink") || resp_body="<a href=\"http://www.onethink.cn\" target=\"_blank\">OneThink</a>" || resp_body="/css/onethink.css"'''
+notes = "source: match_rules.yaml #79; category: Fingerprint"
+
+[[rules]]
+id = "md-080-thinkcmf"
+name = "ThinkCMF"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"ThinkCMF" || resp_header="X-Powered-By: ThinkCMF" || resp_body="Made by <a href=\"http://www.thinkcmf.com\" target=\"_blank\">ThinkCMF</a>" || resp_body="href=\"http://www.thinkcmf.com\">ThinkCMF</a>"'''
+notes = "source: match_rules.yaml #80; category: Fingerprint"
+
+[[rules]]
+id = "md-081-yii-framework"
+name = "Yii-Framework"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="YII_CSRF_TOKEN" || resp_body="Get started with Yii"'''
+notes = "source: match_rules.yaml #81; category: Fingerprint"
+
+[[rules]]
+id = "md-082-laravel-framework"
+name = "Laravel-Framework"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Set-Cookie: laravel_session"'''
+notes = "source: match_rules.yaml #82; category: Fingerprint"
+
+[[rules]]
+id = "md-083-phpmyadmin"
+name = "phpMyAdmin"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Set-Cookie: phpmyadmin=" || title="phpMyAdmin " || resp_body="pma_password" || resp_header="realm=\"phpMyAdmin"'''
+notes = "source: match_rules.yaml #83; category: Fingerprint"
+
+[[rules]]
+id = "md-084-wordpress"
+name = "WordPress"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="name=\"generator\" content=\"WordPress " || (resp_header="X-Pingback" && resp_header="/xmlrpc.php" && resp_body="/wp-includes/" ) ) || resp_header="wordpress_test_cookie"'''
+notes = "source: match_rules.yaml #84; category: Fingerprint"
+
+[[rules]]
+id = "md-085-drupal"
+name = "Drupal"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="X-Generator: Drupal" || resp_body="content=\"Drupal" || resp_body="jQuery.extend(Drupal.settings" || (resp_body="/sites/default/files/" && resp_body="/sites/all/modules/" && resp_body="/sites/all/themes/") || resp_header="ace-drupal7prod" || resp_header="Location: /core/install.php"'''
+notes = "source: match_rules.yaml #85; category: Fingerprint"
+
+[[rules]]
+id = "md-086-moodle"
+name = "Moodle"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="title=\"Moodle\" href=\"http://moodle.org/" || resp_header="moodlesession=" || resp_body="content=\"moodle" || resp_header="MOODLEID_" || resp_body="M.str = {\"moodle\":"'''
+notes = "source: match_rules.yaml #86; category: Fingerprint"
+
+[[rules]]
+id = "md-087-rule"
+name = "易软天创-禅道系统"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="欢迎使用禅道集成运行环境" || resp_body="<a id='zentaopro' href='/pro/'" || resp_body="$('#zentaopro').addClass" || resp_body="powered by <a href='http://www.zentao.net' target='_blank'>ZenTaoPMS" || resp_body="Welcome to use zentao!" || title="Welcome to zentao!" || resp_body="href='/zentao/favicon.ico" || resp_header="zentaosid"'''
+notes = "source: match_rules.yaml #87; category: Fingerprint"
+
+[[rules]]
+id = "md-088-mongo-express"
+name = "mongo-express"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="mongo-express" || title="Home - Mongo Express"'''
+notes = "source: match_rules.yaml #88; category: Fingerprint"
+
+[[rules]]
+id = "md-089-weblogic"
+name = "WebLogic"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title=="Error 404--Not Found" || resp_body="/console/framework/skins/wlsconsole/images/login_WebLogic_branding.png" || resp_body="Welcome to Weblogic Application Server" || resp_body="<i>Hypertext Transfer Protocol -- HTTP/1.1</i>"'''
+notes = "source: match_rules.yaml #89; category: Fingerprint"
+
+[[rules]]
+id = "md-090-bea-weblogic-server"
+name = "BEA-WebLogic-Server"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="<h1>BEA WebLogic Server" || server="Weblogic" || resp_body="content=\"WebLogic Server" || resp_body="<h1>Welcome to Weblogic Application" || resp_body="<h1>BEA WebLogic Server"'''
+notes = "source: match_rules.yaml #90; category: Fingerprint"
+
+[[rules]]
+id = "md-091-xxl-job"
+name = "XXL-JOB"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="invalid request, HttpMethod not support" || resp_body="invalid request, uri-mapping(/) not found."'''
+notes = "source: match_rules.yaml #91; category: Fingerprint"
+
+[[rules]]
+id = "md-092-springboot"
+name = "SpringBoot"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="\"status\":404,\"error\":\"Not Found\"" && resp_body="timestamp" && resp_header="application/json") || resp_header="Server: Netty@SpringBoot" || (resp_body="Whitelabel Error Page" && resp_body="There was an unexpected error") || resp_body="Greetings from Spring Boot!"'''
+notes = "source: match_rules.yaml #92; category: Fingerprint"
+
+[[rules]]
+id = "md-093-websphere-app-server"
+name = "WebSphere-App-Server"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Server: WebSphere Application Server" || title="IBM WebSphere Application Server"'''
+notes = "source: match_rules.yaml #93; category: Fingerprint"
+
+[[rules]]
+id = "md-094-spring-boot-admin"
+name = "Spring-Boot-Admin"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="spring boot admin" && title="Spring boot admin"'''
+notes = "source: match_rules.yaml #94; category: Fingerprint"
+
+[[rules]]
+id = "md-095-jenkins"
+name = "Jenkins"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="X-Jenkins" || resp_header="X-Hudson" || resp_header="X-Required-Permission: hudson.model.Hudson.Read" || (resp_body="Jenkins-Agent-Protocols" && resp_header="Content-Type: text/plain")'''
+notes = "source: match_rules.yaml #95; category: Fingerprint"
+
+[[rules]]
+id = "md-096-adobe-coldfusion"
+name = "Adobe-ColdFusion"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/cfajax/" || resp_header="CFTOKEN" || resp_body="ColdFusion.Ajax" || resp_body="<cfscript>"'''
+notes = "source: match_rules.yaml #96; category: Fingerprint"
+
+[[rules]]
+id = "md-097-struts2"
+name = "Struts2"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Struts Problem Report" || resp_body="There is no Action mapped for namespace" || resp_body="No result defined for action and result input" || title=="Struts2 Showcase" ||(resp_body="<input type=\"hidden\" name=\"struts.token.name\"" && resp_body="action")'''
+notes = "source: match_rules.yaml #97; category: Fingerprint"
+
+[[rules]]
+id = "md-098-jboss"
+name = "Jboss"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(title="Welcome to JBoss" || resp_body="href=\"jboss.css\"" || server="JBoss") && title!="Welcome to JBoss AS" && resp_header!="JBoss-EAP"'''
+notes = "source: match_rules.yaml #98; category: Fingerprint"
+
+[[rules]]
+id = "md-099-atlassian-confluence"
+name = "ATLASSIAN-Confluence"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_header="X-Confluence-" && resp_header!="TP-LINK Router UPnP") || (resp_body="name=\"confluence-base-url\"" && resp_body="id=\"com-atlassian-confluence") || title="Atlassian Confluence"'''
+notes = "source: match_rules.yaml #99; category: Fingerprint"
+
+[[rules]]
+id = "md-100-mybatis"
+name = "MyBatis"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="基于SpringBoot2.0的权限管理系统" && resp_body="mybatis") || resp_body="<li><i class=\"fa fa-arrow-circle-o-right m-r-xs\"></i> Mybatis</li>" || (resp_header="X-Application-Context" && resp_header="include-mybatis:")'''
+notes = "source: match_rules.yaml #100; category: Fingerprint"
+
+[[rules]]
+id = "md-101-minio-browser"
+name = "MINIO-Browser"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''body="href=\"/minio/loader.css\"" || title="Minio Browser"'''
+notes = "source: match_rules.yaml #101; category: Fingerprint"
+
+[[rules]]
+id = "md-102-roxy-wi"
+name = "Roxy-WI"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="/inc/codemirror/" && resp_body="nginx.js" && resp_body="haproxy.js") || title="Roxy-WI"'''
+notes = "source: match_rules.yaml #102; category: Fingerprint"
+
+[[rules]]
+id = "md-103-smartbi"
+name = "SmartBI"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="smartbi.gcf.gcfutil"'''
+notes = "source: match_rules.yaml #103; category: Fingerprint"
+
+[[rules]]
+id = "md-104-pgadmin-4"
+name = "pgAdmin 4"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="pgadmin.browser.endpoints" || title=="pgAdmin 4"'''
+notes = "source: match_rules.yaml #104; category: Fingerprint"
+
+[[rules]]
+id = "md-105-oa"
+name = "致远互联-OA"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/seeyon/USER-DATA/IMAGES/LOGIN/login.gif" || title="用友致远A" || (resp_body="/yyoa/" && resp_body!="本站内容均采集于") || resp_header="path=/yyoa" || server=="SY8044" || (resp_body="A6-V5企业版" && resp_body="seeyon" && resp_body="seeyonProductId") || (resp_body="/seeyon/common/" && resp_body="var _ctxpath = '/seeyon'") || (resp_body="A8-V5企业版" && resp_body="/seeyon/")'''
+notes = "source: match_rules.yaml #105; category: Fingerprint"
+
+[[rules]]
+id = "md-106-oa-m3-server"
+name = "致远OA M3 Server"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="M3 Server"'''
+notes = "source: match_rules.yaml #106; category: Fingerprint"
+
+[[rules]]
+id = "md-107-m1"
+name = "致远互联-M1移动端"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="M1-Server"'''
+notes = "source: match_rules.yaml #107; category: Fingerprint"
+
+[[rules]]
+id = "md-108-oa"
+name = "顶讯科技-易宝OA系统"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="欢迎登录易宝OA系统"'''
+notes = "source: match_rules.yaml #108; category: Fingerprint"
+
+[[rules]]
+id = "md-109-ioffice-oa"
+name = "红帆-ioffice OA"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="iOffice.net" || resp_body="/iOffice/js" || resp_body="iOffice.net" || resp_body="iOfficeOcxSetup.exe" || resp_body="Hongfan. All Rights Reserved"'''
+notes = "source: match_rules.yaml #109; category: Fingerprint"
+
+[[rules]]
+id = "md-110-oa"
+name = "金和网络-金和OA"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="金和协同管理平台" || resp_body="js/PasswordCommon.js" || resp_body="js/PasswordNew.js" || resp_body="Jinher Network" || (resp_body="c6/Jhsoft.Web.login" && resp_body="CloseWindowNoAsk")'''
+notes = "source: match_rules.yaml #110; category: Fingerprint"
+
+[[rules]]
+id = "md-111-oa"
+name = "泛微-OA"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="szFeatures" && resp_body="redirectUrl") || (resp_body="rndData" && resp_body="isdx") || resp_header="ecology_JSessionid"'''
+notes = "source: match_rules.yaml #111; category: Fingerprint"
+
+[[rules]]
+id = "md-112-emobile"
+name = "泛微-EMobile"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"Weaver E-mobile\"" || (resp_body="E-Mobile&nbsp;" && resp_body="action=\"/verifyLogin.do") || resp_body="/images/login_logo@2x.png" || (resp_body="window.apiprifix = \"/emp\";" && title="移动管理平台")'''
+notes = "source: match_rules.yaml #112; category: Fingerprint"
+
+[[rules]]
+id = "md-113-oa"
+name = "泛微-协同办公OA"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="testBanCookie" || resp_body="/wui/common/css/w7OVFont.css" || (resp_body="typeof poppedWindow" && resp_body="client/jquery.client_wev8.js") || resp_body="/theme/ecology8/jquery/js/zDialog_wev8.js" || resp_body="ecology8/lang/weaver_lang_7_wev8.js"'''
+notes = "source: match_rules.yaml #113; category: Fingerprint"
+
+[[rules]]
+id = "md-114-e-bridge"
+name = "泛微-云桥e-Bridge"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="content=\"泛微云桥e-Bridge\""  && resp_body="content=\"webkit\"") || title="泛微云桥e-Bridge"'''
+notes = "source: match_rules.yaml #114; category: Fingerprint"
+
+[[rules]]
+id = "md-115-eoffice"
+name = "泛微-EOffice"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="general/login/index.php" || resp_body="/general/login/view//images/updateLoad.gif" || (resp_body="szFeatures" && resp_body="eoffice") || resp_header="Server: eOffice"'''
+notes = "source: match_rules.yaml #115; category: Fingerprint"
+
+[[rules]]
+id = "md-116-ufida"
+name = "用友-UFIDA"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/System/Login/Login.asp?appid="'''
+notes = "source: match_rules.yaml #116; category: Fingerprint"
+
+[[rules]]
+id = "md-117-ufida-nc"
+name = "用友-UFIDA-NC"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="UFIDA" && resp_body="logo/images/") || (resp_body="logo/images/ufida_nc.png") || title="Yonyou NC" || resp_body="<div id=\"nc_text\">" || resp_body="<div id=\"nc_img\" onmouseover=\"overImage('nc');" || (title=="产品登录界面" && resp_body="UFIDA NC") || resp_body="UFIDA Software CO.LTD all rights reserved"'''
+notes = "source: match_rules.yaml #117; category: Fingerprint"
+
+[[rules]]
+id = "md-118-im-ism"
+name = "用友-IM-ISM"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="sheight*window.screen.deviceYDPI"'''
+notes = "source: match_rules.yaml #118; category: Fingerprint"
+
+[[rules]]
+id = "md-119-nc-cloud"
+name = "用友-NC-Cloud"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_header="nccloud" && resp_header="Location" && resp_header="JSESSIONID") || (resp_body="/platform/yonyou-yyy.js" && resp_body="/platform/ca/nccsign.js") || resp_body="window.location.href=\"platform/pub/welcome.do\";"'''
+notes = "source: match_rules.yaml #119; category: Fingerprint"
+
+[[rules]]
+id = "md-120-u8-cloud"
+name = "用友-U8-Cloud"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/Client/Uclient/UClient.exe" || resp_body="ufida.ico" || resp_body="nccloud" || resp_body="/api/uclient/public/"'''
+notes = "source: match_rules.yaml #120; category: Fingerprint"
+
+[[rules]]
+id = "md-121-kingdee-oa"
+name = "kingdee-OA"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="oa/login/logout.jsp" || resp_body="location.href=\"/kingdee/index.jsp\"" || resp_body="logo-kingdee.png"'''
+notes = "source: match_rules.yaml #121; category: Fingerprint"
+
+[[rules]]
+id = "md-122-oa"
+name = "微宏 OA"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="wh/servlet/MainServer"'''
+notes = "source: match_rules.yaml #122; category: Fingerprint"
+
+[[rules]]
+id = "md-123-ezoffice"
+name = "万户网络-ezOFFICE"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="ezOFFICE" || resp_body="EZOFFICEUSERNAME" || title="万户OA" || resp_body="whirRootPath" || resp_body="/defaultroot/js/cookie.js" || resp_header="LocLan"'''
+notes = "source: match_rules.yaml #123; category: Fingerprint"
+
+[[rules]]
+id = "md-124-oa"
+name = "协众OA"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Powered by 协众OA" || resp_body="admin@cnoa.cn" || resp_body="Powered by CNOA.CN"'''
+notes = "source: match_rules.yaml #124; category: Fingerprint"
+
+[[rules]]
+id = "md-125-oa"
+name = "华天动力OA"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/OAapp/WebObjects/OAapp.woa"'''
+notes = "source: match_rules.yaml #125; category: Fingerprint"
+
+[[rules]]
+id = "md-126-o2oa"
+name = "O2OA"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="../o2_core/o2.min.js"'''
+notes = "source: match_rules.yaml #126; category: Fingerprint"
+
+[[rules]]
+id = "md-127-apache-shiro"
+name = "Apache Shiro"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="deleteMe" || resp_header="rememberMe=" || resp_body="</i> Shiro</li>" || resp_header="shiro-cas" || title="Apache Shiro Quickstart"'''
+notes = "source: match_rules.yaml #127; category: Fingerprint"
+
+[[rules]]
+id = "md-128-apache-tomcat"
+name = "Apache-Tomcat"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Apache-Coyote" || resp_body="href=\"tomcat.css" || (title="Apache Tomcat/" && (resp_body="tomcat.apache.org" || resp_body="This is the default Tomcat home page" || title="Error report")) || resp_body="<h3>Apache Tomcat" || server="tomcat"'''
+notes = "source: match_rules.yaml #128; category: Fingerprint"
+
+[[rules]]
+id = "md-129-apache-activemq"
+name = "APACHE-ActiveMQ"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Apache ActiveMQ" || (port="8161" && resp_header="Server: Jetty") || resp_header="realm=\"ActiveMQRealm"'''
+notes = "source: match_rules.yaml #129; category: Fingerprint"
+
+[[rules]]
+id = "md-130-apache-ofbiz"
+name = "Apache OFBiz"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="www.ofbiz.org" && resp_body="/images/ofbiz_powered.gif") || resp_header="Set-Cookie: OFBiz.Visitor"'''
+notes = "source: match_rules.yaml #130; category: Fingerprint"
+
+[[rules]]
+id = "md-131-apache-airflow"
+name = "Apache Airflow"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Airflow"'''
+notes = "source: match_rules.yaml #131; category: Fingerprint"
+
+[[rules]]
+id = "md-132-apache-druid"
+name = "Apache Druid"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Apache" && title="Druid"'''
+notes = "source: match_rules.yaml #132; category: Fingerprint"
+
+[[rules]]
+id = "md-133-apache-spark"
+name = "Apache Spark"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="serverSparkVersion"'''
+notes = "source: match_rules.yaml #133; category: Fingerprint"
+
+[[rules]]
+id = "md-134-apache-nifi"
+name = "Apache NiFi"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="NiFi"'''
+notes = "source: match_rules.yaml #134; category: Fingerprint"
+
+[[rules]]
+id = "md-135-apache-shardingsphere"
+name = "Apache ShardingSphere"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="sharding-ui"'''
+notes = "source: match_rules.yaml #135; category: Fingerprint"
+
+[[rules]]
+id = "md-136-apache-mesos"
+name = "Apache Mesos"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title=="Mesos" || resp_body="href=\"/static/css/mesos.css" || resp_body="<img src=\"/static/img/mesos_logo.png\" alt=\"Apache Mesos\">"'''
+notes = "source: match_rules.yaml #136; category: Fingerprint"
+
+[[rules]]
+id = "md-137-apache-couchdb"
+name = "APACHE-CouchDB"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_header="CouchDB" && status_code="200" && resp_body="{\"couchdb\":\"Welcome\"," && resp_body="\"version\"") || (resp_header="CouchDB" && resp_header="X-Couchdb-Body-Time: 0") || (resp_body="\"couchdb\":\"welcome\"" && resp_body!="Server: Boa")'''
+notes = "source: match_rules.yaml #137; category: Fingerprint"
+
+[[rules]]
+id = "md-138-apache-axis2"
+name = "APACHE-Axis2"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="axis2-web/css/axis-style.css"'''
+notes = "source: match_rules.yaml #138; category: Fingerprint"
+
+[[rules]]
+id = "md-139-apache-haus"
+name = "Apache-Haus"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Apache Haus" || resp_body="href=\"/apachehaus.ico" || resp_body="Copyright &copy; 2008-2017 <a href=\"http://www.apachehaus.com\">The Apache Haus</a>"'''
+notes = "source: match_rules.yaml #139; category: Fingerprint"
+
+[[rules]]
+id = "md-140-apache-unomi"
+name = "APACHE-Unomi"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Apache Unomi Welcome Page" && resp_body="Logo Apache Unomi"'''
+notes = "source: match_rules.yaml #140; category: Fingerprint"
+
+[[rules]]
+id = "md-141-apache-ambari"
+name = "Apache-Ambari"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Ambari"'''
+notes = "source: match_rules.yaml #141; category: Fingerprint"
+
+[[rules]]
+id = "md-142-apache-dubbo"
+name = "APACHE-dubbo"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header=" realm=\"dubbo\"" || title=="Dubbo"'''
+notes = "source: match_rules.yaml #142; category: Fingerprint"
+
+[[rules]]
+id = "md-143-apache-hadoop-yarn"
+name = "APACHE-hadoop-YARN"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/static/yarn.css" || resp_body="yarn.dt.plugins.js"'''
+notes = "source: match_rules.yaml #143; category: Fingerprint"
+
+[[rules]]
+id = "md-144-apache-guacamole"
+name = "APACHE-Guacamole"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="images/guacamole-logo" || title="Guacamole Gateway" || (resp_body="Guacamole - Clientless Remote Desktop" && resp_body="scripts/guac-ui.js")'''
+notes = "source: match_rules.yaml #144; category: Fingerprint"
+
+[[rules]]
+id = "md-145-apache-oozie-web-console"
+name = "APACHE-Oozie-Web-Console"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="oozie-console" || resp_body="href=\"/oozie\">Oozie Console"'''
+notes = "source: match_rules.yaml #145; category: Fingerprint"
+
+[[rules]]
+id = "md-146-apache-wicket"
+name = "Apache-Wicket"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="xmlns:wicket=" || resp_body="/org.apache.wicket."'''
+notes = "source: match_rules.yaml #146; category: Fingerprint"
+
+[[rules]]
+id = "md-147-apache-archiva"
+name = "Apache-Archiva"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Apache Archiva" || resp_body="/archiva.js" || resp_body="/archiva.css"'''
+notes = "source: match_rules.yaml #147; category: Fingerprint"
+
+[[rules]]
+id = "md-148-apache-cocoon"
+name = "Apache-Cocoon"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="x-cocoon-version"'''
+notes = "source: match_rules.yaml #148; category: Fingerprint"
+
+[[rules]]
+id = "md-149-apache-forrest"
+name = "Apache-Forrest"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"Apache Forrest" || resp_body="name=\"Forrest"'''
+notes = "source: match_rules.yaml #149; category: Fingerprint"
+
+[[rules]]
+id = "md-150-apache-flink"
+name = "Apache-Flink"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Apache Flink Web Dashboard" || resp_body="<img alt=\"Apache Flink Dashboard\" src=\"images/flink-logo.png"'''
+notes = "source: match_rules.yaml #150; category: Fingerprint"
+
+[[rules]]
+id = "md-151-apache-skywalking"
+name = "APACHE-Skywalking"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title=="SkyWalking"'''
+notes = "source: match_rules.yaml #151; category: Fingerprint"
+
+[[rules]]
+id = "md-152-apache-superset"
+name = "APACHE-Superset"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(title="Superset" && resp_body="appbuilder") || resp_body="<a href=\"https://manage.app-sdx.preset.io\" class=\"button\">Back to workspaces</a></section>" || (resp_body="/static/assets/dist/common.644ae7ae973b00abc14b.entry.js" || (resp_body="/static/assets/images/favicon.png" && resp_body="/static/appbuilder/js/jquery-latest.js") && resp_body="Superset")'''
+notes = "source: match_rules.yaml #152; category: Fingerprint"
+
+[[rules]]
+id = "md-153-apache-traffic-server"
+name = "Apache-Traffic-Server"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="ApacheTrafficServer"'''
+notes = "source: match_rules.yaml #153; category: Fingerprint"
+
+[[rules]]
+id = "md-154-apache-solr"
+name = "APACHE-Solr"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Solr Admin" || resp_body="SolrCore Initialization Failures" || resp_body="app_config.solr_path"'''
+notes = "source: match_rules.yaml #154; category: Fingerprint"
+
+[[rules]]
+id = "md-155-apache-tapestry"
+name = "APACHE-Tapestry"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"Tapestry Application Framework" || resp_body="content=\"Apache Tapestry Framework"'''
+notes = "source: match_rules.yaml #155; category: Fingerprint"
+
+[[rules]]
+id = "md-156-apache-jmeter"
+name = "APACHE-JMeter"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Apache JMeter Dashboard"'''
+notes = "source: match_rules.yaml #156; category: Fingerprint"
+
+[[rules]]
+id = "md-157-apache-tika"
+name = "APACHE-tika"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="<h2>Tika Test Transformations</h2>" || (title="Apache Tika" && (title="server" || title="Corpora"))'''
+notes = "source: match_rules.yaml #157; category: Fingerprint"
+
+[[rules]]
+id = "md-158-apache-zeppelin"
+name = "APACHE-Zeppelin"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title=="Zeppelin" || (resp_body="MathJax.Hub.Config(config);" && resp_body="Licensed under the Apache License")'''
+notes = "source: match_rules.yaml #158; category: Fingerprint"
+
+[[rules]]
+id = "md-159-apache-jspwiki"
+name = "APACHE-JSPWiki"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="section-Main-WelcomeToApacheJSPWiki" || (resp_body="/scripts/jspwiki-common.js" && resp_body="jspwiki_print.css")'''
+notes = "source: match_rules.yaml #159; category: Fingerprint"
+
+[[rules]]
+id = "md-160-apache-shenyu"
+name = "Apache-ShenYu"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="th:text=\"${domain}\"" && resp_body="httpPath"'''
+notes = "source: match_rules.yaml #160; category: Fingerprint"
+
+[[rules]]
+id = "md-161-apache-apisix"
+name = "Apache-APISIX"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="{\"error_msg\":\"404 Route Not Found\"}" || server="APISIX" || title=="Apache APISIX Dashboard"'''
+notes = "source: match_rules.yaml #161; category: Fingerprint"
+
+[[rules]]
+id = "md-162-fortinet-sslvpn"
+name = "Fortinet-sslvpn"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="fgt_lang" && resp_body="/sslvpn/portal.html"'''
+notes = "source: match_rules.yaml #162; category: Fingerprint"
+
+[[rules]]
+id = "md-163-fujitsu-vpn"
+name = "Fujitsu-VPN"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="SSLVPNLANG" || resp_body="_FJ_SSLVPN_login"'''
+notes = "source: match_rules.yaml #163; category: Fingerprint"
+
+[[rules]]
+id = "md-164-openvpn"
+name = "OpenVPN"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="realm=\"OpenVPN" || resp_header="Server: openvpn"'''
+notes = "source: match_rules.yaml #164; category: Fingerprint"
+
+[[rules]]
+id = "md-165-juniper-vpn"
+name = "Juniper-VPN"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Junos Pulse Secure Access Service" || title="Juniper Networks VPN" || (resp_body="dana-na/auth/lastauthserverused.js" && resp_body="href=\"/dana-na/css/ds.css\"" && resp_body!="Pulse Connect Secure" && title!="FS VPN")'''
+notes = "source: match_rules.yaml #165; category: Fingerprint"
+
+[[rules]]
+id = "md-166-o2security-vpn"
+name = "O2Security-VPN"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="client_param=install_active"'''
+notes = "source: match_rules.yaml #166; category: Fingerprint"
+
+[[rules]]
+id = "md-167-sangfor-ssl-vpn"
+name = "Sangfor-SSL-VPN"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="login_psw.csp" || resp_body="loginPageSP/loginPrivacy.js" || resp_header="TWFID" || resp_body="luyi 20120223" || title="Sangfor-SSL" || (resp_body="<font color=\"white\">深信服科技版权所有" && resp_body="SSL VPN")'''
+notes = "source: match_rules.yaml #167; category: Fingerprint"
+
+[[rules]]
+id = "md-168-vpn"
+name = "天融信-VPN"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_header="topsecsvportalname=" && (resp_body="window.location=\"/portal_default/index.html\";</script>" || resp_body="window.location.href=\"/vone/pub/pda.html\";")) || (resp_body="<a href=\"/vone/pub/cacertlist.p7b\">" && resp_body!="vone/pub/common/scripts/sv_init.js") || resp_body="<div class=\"vpn-title\">天融信下一代VPN</div>"'''
+notes = "source: match_rules.yaml #168; category: Fingerprint"
+
+[[rules]]
+id = "md-169-ueditor"
+name = "UEditor"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="ueditor" || resp_body="umeditor"'''
+notes = "source: match_rules.yaml #169; category: Fingerprint"
+
+[[rules]]
+id = "md-170-xheditor"
+name = "xheditor"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="xheditor_lang/zh-cn.js" || resp_body="class=\"xheditor" || resp_body=".xheditor("'''
+notes = "source: match_rules.yaml #170; category: Fingerprint"
+
+[[rules]]
+id = "md-171-fckeditor"
+name = "FCKeditor"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="new FCKeditor"'''
+notes = "source: match_rules.yaml #171; category: Fingerprint"
+
+[[rules]]
+id = "md-172-ckeditor"
+name = "CKEditor"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="ckeditor.js" || resp_body="ckeditor.min.js" || resp_body="CKEDITOR.replace" || resp_body="ClassicEditor.create"'''
+notes = "source: match_rules.yaml #172; category: Fingerprint"
+
+[[rules]]
+id = "md-173-ewebeditor"
+name = "eWebEditor"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/ewebeditor.htm?" || resp_body="ewebeditor"'''
+notes = "source: match_rules.yaml #173; category: Fingerprint"
+
+[[rules]]
+id = "md-174-typecho-cms"
+name = "Typecho-CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="generator\" content=\"Typecho" || (resp_body="强力驱动" && resp_body="Typecho") || resp_body="content=\"Typecho" || resp_body="class=\"typecho-login-wrap"'''
+notes = "source: match_rules.yaml #174; category: Fingerprint"
+
+[[rules]]
+id = "md-175-dedecms"
+name = "DedeCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="Power by DedeCms" || (resp_body="Powered by" && resp_body="http://www.dedecms.com/" && resp_body="DedeCMS") || resp_body="/templets/default/style/dedecms.css") || resp_body="<div><h3>DedeCMS Error Warning!</h3>"'''
+notes = "source: match_rules.yaml #175; category: Fingerprint"
+
+[[rules]]
+id = "md-176-discuz"
+name = "Discuz"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Powered by Discuz" || resp_body="content=\"Discuz" || (resp_body="discuz_uid" && (resp_body="portal.php?mod=" || resp_body="href=\"/forum.php?" || resp_body="id=\"discuz_tips")) || resp_body="Powered by <strong><a href=\"http://www.discuz.net"'''
+notes = "source: match_rules.yaml #176; category: Fingerprint"
+
+[[rules]]
+id = "md-177-vbulletin"
+name = "vBulletin"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Powered by vBulletin" || resp_body="content=\"vBulletin" || (resp_header="bbsessionhash" && resp_header="bblastvisit") || resp_body="Powered by vBulletin&trade;" || resp_body="<!-- Do not remove this copyright notice -->Powered by < a href=\"https://www.vbulletin.com\" id=\"vbulletinlink\">"'''
+notes = "source: match_rules.yaml #177; category: Fingerprint"
+
+[[rules]]
+id = "md-178-yunucms"
+name = "YUNUCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/index.php/index/category/index?id=" || resp_body="css/yunu.css"'''
+notes = "source: match_rules.yaml #178; category: Fingerprint"
+
+[[rules]]
+id = "md-179-pbootcms"
+name = "PBOOTCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Set-Cookie: pbootsystem=" || title="PbootCMS"'''
+notes = "source: match_rules.yaml #179; category: Fingerprint"
+
+[[rules]]
+id = "md-180-ecshop"
+name = "ECShop"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Powered by ECShop" || resp_header="ECS_ID" || resp_body="content=\"ECSHOP" || resp_body="id=\"ECS_CARTINFO\""'''
+notes = "source: match_rules.yaml #180; category: Fingerprint"
+
+[[rules]]
+id = "md-181-metinfo"
+name = "MetInfo"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Powered by MetInfo" || resp_body="content=\"MetInfo" || resp_body="powered_by_metinfo" || resp_body="/images/css/metinfo.css"'''
+notes = "source: match_rules.yaml #181; category: Fingerprint"
+
+[[rules]]
+id = "md-182-wuzhicms"
+name = "WUZHICMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Powered by wuzhicms" || resp_body="content=\"wuzhicms"'''
+notes = "source: match_rules.yaml #182; category: Fingerprint"
+
+[[rules]]
+id = "md-183-semcms"
+name = "SEMCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="sc_mid_c_left_c sc_mid_left_bt" || resp_body="semcms PHP 3.9" || resp_body="<b semcms PHP 2.9</b>" || resp_body="Powered by <a href=\"http://www.sem-cms.com\""'''
+notes = "source: match_rules.yaml #183; category: Fingerprint"
+
+[[rules]]
+id = "md-184-joomla"
+name = "Joomla"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"Joomla" || (resp_body="/media/system/js/core.js" && resp_body="/media/system/js/mootools-core.js")'''
+notes = "source: match_rules.yaml #184; category: Fingerprint"
+
+[[rules]]
+id = "md-185-empirecms"
+name = "Empirecms"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Powered by EmpireCMS"'''
+notes = "source: match_rules.yaml #185; category: Fingerprint"
+
+[[rules]]
+id = "md-186-phpbb"
+name = "phpBB"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Set-Cookie: phpbb3_" || resp_header="HttpOnly, phpbb3_" || (resp_body="&copy;" && resp_body="http://www.longluntan.com/zh/phpbb/" && resp_body="phpBB") || resp_body="phpBB Group\" />" || resp_body="START QUICK HACK - phpBB Statistics MOD"'''
+notes = "source: match_rules.yaml #186; category: Fingerprint"
+
+[[rules]]
+id = "md-187-tpshop"
+name = "TPSHOP"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/index.php/Mobile/Index/index.html" || resp_body=">TPshop<"'''
+notes = "source: match_rules.yaml #187; category: Fingerprint"
+
+[[rules]]
+id = "md-188-ourphp"
+name = "OURPHP"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"OURPHP" || resp_body="Powered by ourphp" || resp_body="<div class=\"nav_ourphp\">" || resp_body="/function/plugs/layer/layer.min.js" || resp_body="/templates/default/images/erweima.png"'''
+notes = "source: match_rules.yaml #188; category: Fingerprint"
+
+[[rules]]
+id = "md-189-cms"
+name = "蝉知CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="title='cms系统，首选蝉知cms'" || resp_body="chanzhi.js" || resp_header="Set-Cookie: frontsid" || resp_body="poweredBy'><a href='http://www.chanzhi.org"'''
+notes = "source: match_rules.yaml #189; category: Fingerprint"
+
+[[rules]]
+id = "md-190-phpcms"
+name = "PhpCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="Powered by" && resp_body="http://www.phpcms.cn") || resp_body="content=\"Phpcms" || resp_body="Powered by Phpcms" || resp_body="data/config.js"'''
+notes = "source: match_rules.yaml #190; category: Fingerprint"
+
+[[rules]]
+id = "md-191-douphp"
+name = "DouPHP"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"DouPHP " || resp_body="Powered by DouPHP"'''
+notes = "source: match_rules.yaml #191; category: Fingerprint"
+
+[[rules]]
+id = "md-192-phpdisk"
+name = "PHPDisk"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Powered by PHPDisk" || resp_body="content=\"PHPDisk"'''
+notes = "source: match_rules.yaml #192; category: Fingerprint"
+
+[[rules]]
+id = "md-193-08cms"
+name = "08CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"08CMS" || resp_body="typeof(_08cms)"'''
+notes = "source: match_rules.yaml #193; category: Fingerprint"
+
+[[rules]]
+id = "md-194-doccms"
+name = "DocCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Power by DocCms"'''
+notes = "source: match_rules.yaml #194; category: Fingerprint"
+
+[[rules]]
+id = "md-195-xycms"
+name = "XYCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Powered by XYCMS" || resp_body="advfile/ad12.js"'''
+notes = "source: match_rules.yaml #195; category: Fingerprint"
+
+[[rules]]
+id = "md-196-cms"
+name = "万户网络-CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="css/css_whir.css"'''
+notes = "source: match_rules.yaml #196; category: Fingerprint"
+
+[[rules]]
+id = "md-197-dayrui-cms"
+name = "Dayrui-CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="dr_ci_session" || resp_body="dayrui/statics"'''
+notes = "source: match_rules.yaml #197; category: Fingerprint"
+
+[[rules]]
+id = "md-198-kooboocms"
+name = "KoobooCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Kooboocms" || title="Kooboo CMS"'''
+notes = "source: match_rules.yaml #198; category: Fingerprint"
+
+[[rules]]
+id = "md-199-zzcms"
+name = "ZZCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="zzcms-" || resp_body="/zx/search.php" || resp_body="/inc/showuserlogin.php?style=H&t=Math.random()"'''
+notes = "source: match_rules.yaml #199; category: Fingerprint"
+
+[[rules]]
+id = "md-200-kesion-cms"
+name = "KESION-CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="/ks_inc/common.js" || resp_body="publish by KesionCMS"'''
+notes = "source: match_rules.yaml #200; category: Fingerprint"
+
+[[rules]]
+id = "md-201-phpshe"
+name = "PHPSHE"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Powered by phpshe" || resp_body="content=\"phpshe"'''
+notes = "source: match_rules.yaml #201; category: Fingerprint"
+
+[[rules]]
+id = "md-202-tiki-wiki-cms"
+name = "tiki-Wiki-CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="jquerytiki = new Object"'''
+notes = "source: match_rules.yaml #202; category: Fingerprint"
+
+[[rules]]
+id = "md-203-phpok"
+name = "PHPOK"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="phpok" || resp_body="Powered By phpok.com" || resp_body="content=\"phpok"'''
+notes = "source: match_rules.yaml #203; category: Fingerprint"
+
+[[rules]]
+id = "md-204-exponent-cms"
+name = "Exponent-CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"Exponent Content Management System" || resp_body="Powered by Exponent CMS"'''
+notes = "source: match_rules.yaml #204; category: Fingerprint"
+
+[[rules]]
+id = "md-205-fidion-cms"
+name = "Fidion-CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="<!-- fCMS-Template head.tpl begins" || resp_header="fcms="'''
+notes = "source: match_rules.yaml #205; category: Fingerprint"
+
+[[rules]]
+id = "md-206-finecms"
+name = "FineCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Powered by FineCMS" || resp_body="dayrui@gmail.com" || resp_body="Copyright\" content=\"FineCMS" || resp_body="/statics/js/dayrui.js" || title="FineCMS"'''
+notes = "source: match_rules.yaml #206; category: Fingerprint"
+
+[[rules]]
+id = "md-207-phpweb"
+name = "PHPWEB"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="PDV_PAGENAME"'''
+notes = "source: match_rules.yaml #207; category: Fingerprint"
+
+[[rules]]
+id = "md-208-mybb"
+name = "MyBB"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Powered By <a href=\"http://www.mybboard.com" || resp_body="<!-- MyBB is free software developed and maintained" || resp_body="visibility of the MyBB copyright at any time" || resp_body="onchange=\"MyBB.changeLanguage();" || resp_header=" mybb[lastvisit]="'''
+notes = "source: match_rules.yaml #208; category: Fingerprint"
+
+[[rules]]
+id = "md-209-powercreator-cms"
+name = "PowerCreator-CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="PowerCreator CMS" || resp_body="Email:Support@powercreator.com.cn<br />" || (resp_body="<span class=\"Bottom_VersionNO\">" && resp_body="PowerCreator ")'''
+notes = "source: match_rules.yaml #209; category: Fingerprint"
+
+[[rules]]
+id = "md-210-s-cms"
+name = "S-CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="class=\"scms_container w1200\"" || resp_body="<p class=\"alignRight\">Powered by S:CMS - Copyright " || title="SCMS" || resp_body="<!-- Inizio righe di indicizzazione nei motori di ricerca -->" || resp_body="www.smartlogic.com" || resp_body="/media/20151019095214828.png" || resp_body="type=news&s_id=" || resp_body="type=newsinfo&s_id="'''
+notes = "source: match_rules.yaml #210; category: Fingerprint"
+
+[[rules]]
+id = "md-211-duomicms"
+name = "DuomiCms"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="DuomiCms" || title="Power by DuomiCms"'''
+notes = "source: match_rules.yaml #211; category: Fingerprint"
+
+[[rules]]
+id = "md-212-weiphp"
+name = "WeiPHP"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"WeiPHP" || resp_body="/css/weiphp.css" || title="weiphp" || title="weiphp4.0"'''
+notes = "source: match_rules.yaml #212; category: Fingerprint"
+
+[[rules]]
+id = "md-213-phpmywind"
+name = "PHPMyWind"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="phpMyWind.com All Rights Reserved" || resp_body="content=\"PHPMyWind"'''
+notes = "source: match_rules.yaml #213; category: Fingerprint"
+
+[[rules]]
+id = "md-214-opensns"
+name = "OpenSNS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Powered by OpenSNS" || resp_body="content=\"OpenSNS" || resp_body="os-icon-home app-icon "'''
+notes = "source: match_rules.yaml #214; category: Fingerprint"
+
+[[rules]]
+id = "md-215-dbshop"
+name = "DBShop"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"dbshop"'''
+notes = "source: match_rules.yaml #215; category: Fingerprint"
+
+[[rules]]
+id = "md-216-shopex"
+name = "shopex"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"ShopEx" || resp_body="@author litie[aita]shopex.cn" || resp_body="http://www.shopex.cn' target='_blank'"'''
+notes = "source: match_rules.yaml #216; category: Fingerprint"
+
+[[rules]]
+id = "md-217-zcms"
+name = "ZCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="_ZCMS_ShowNewMessage" || resp_body="zcms_skin" || title="ZCMS" || resp_body="app=ZCMS"'''
+notes = "source: match_rules.yaml #217; category: Fingerprint"
+
+[[rules]]
+id = "md-218-opencms"
+name = "OpenCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"OpenCms" || resp_body="Powered by OpenCms"'''
+notes = "source: match_rules.yaml #218; category: Fingerprint"
+
+[[rules]]
+id = "md-219-appcms"
+name = "AppCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="Powerd by AppCMS"'''
+notes = "source: match_rules.yaml #219; category: Fingerprint"
+
+[[rules]]
+id = "md-220-eyoucms"
+name = "eyoucms"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="powered by eyoucms" || resp_body="name=\"generator\" content=\"eyoucms"'''
+notes = "source: match_rules.yaml #220; category: Fingerprint"
+
+[[rules]]
+id = "md-221-xyhcms"
+name = "XYHCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="X-Powered-By: XYHCMS" || resp_body="Power by XYHCMS"'''
+notes = "source: match_rules.yaml #221; category: Fingerprint"
+
+[[rules]]
+id = "md-222-jeecms"
+name = "JEECMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Powered by JEECMS" || (resp_body="Powered by" && resp_body="http://www.jeecms.com" && resp_body="JEECMS")'''
+notes = "source: match_rules.yaml #222; category: Fingerprint"
+
+[[rules]]
+id = "md-223-emlog"
+name = "EMLOG"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="content=\"emlog\""'''
+notes = "source: match_rules.yaml #223; category: Fingerprint"
+
+[[rules]]
+id = "md-224-phpwind"
+name = "PhpWind"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Powered by phpwind" || resp_body="content=\"phpwind"'''
+notes = "source: match_rules.yaml #224; category: Fingerprint"
+
+[[rules]]
+id = "md-225-aspcms"
+name = "ASPCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Powered by ASPCMS" || resp_body="content=\"ASPCMS" || resp_body="/inc/AspCms_AdvJs.asp"'''
+notes = "source: match_rules.yaml #225; category: Fingerprint"
+
+[[rules]]
+id = "md-226-espcms"
+name = "ESPCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''title="Powered by ESPCMS" || resp_body="Powered by ESPCMS" || (resp_body="infolist_fff" && resp_body="/templates/default/style/tempates_div.css")'''
+notes = "source: match_rules.yaml #226; category: Fingerprint"
+
+[[rules]]
+id = "md-227-dotcms"
+name = "dotCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="X-Dot-Server: dotcms"'''
+notes = "source: match_rules.yaml #227; category: Fingerprint"
+
+[[rules]]
+id = "md-228-twcms"
+name = "TWCMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="href=\"/twcms/theme/default/css/global.css\"" || title="TWCMS"'''
+notes = "source: match_rules.yaml #228; category: Fingerprint"
+
+[[rules]]
+id = "md-229-74cms"
+name = "骑士-74CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''(resp_body="content=\"74cms.com" || resp_body="content=\"骑士CMS" || resp_body="Powered by <a href=\"http://www.74cms.com/\"" || (resp_body="/templates/default/css/common.css" && resp_body="selectjobscategory"))'''
+notes = "source: match_rules.yaml #229; category: Fingerprint"
+
+[[rules]]
+id = "md-230-cms"
+name = "国微CMS"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_body="P8CONFIG.RESOURCE"'''
+notes = "source: match_rules.yaml #230; category: Fingerprint"
+
+[[rules]]
+id = "md-231-mini-httpd"
+name = "mini_httpd"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Server: mini_httpd" || resp_header="Server: acme mini_httpd"'''
+notes = "source: match_rules.yaml #231; category: Fingerprint"
+
+[[rules]]
+id = "md-232-nostromo"
+name = "nostromo"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="Server: nostromo" || title="OSAKA :: MAX SERVER :: Login"'''
+notes = "source: match_rules.yaml #232; category: Fingerprint"
+
+[[rules]]
+id = "md-233-goahead"
+name = "GoAhead"
+category = "指纹"
+severity = "low"
+scope = "any"
+expression = '''resp_header="GoAhead" && resp_header!="GoAhead-Webs"'''
+notes = "source: match_rules.yaml #233; category: Fingerprint"
+
+[[rules]]
+id = "md-234-json-web-token"
+name = "JSON Web Token"
+category = "线索"
+severity = "medium"
+scope = "any"
+regex = '''(eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9._-]{10,}|eyJ[A-Za-z0-9_\/+-]{10,}\.[A-Za-z0-9._\/+-]{10,})'''
+notes = "source: extract_rules.yaml #234; category: Maybe Vulnerability"
+
+[[rules]]
+id = "md-235-swagger-ui-clue"
+name = "Swagger UI Clue"
+category = "线索"
+severity = "medium"
+scope = "any"
+expression = '''resp_body="swagger-ui.html" || resp_body="\"swagger\":" || resp_body="Swagger UI" || resp_body="swaggerUi" || resp_body="swaggerVersion"'''
+notes = "source: extract_rules.yaml #235; category: Maybe Vulnerability"
+
+[[rules]]
+id = "md-236-java-deserialization"
+name = "Java Deserialization"
+category = "线索"
+severity = "medium"
+scope = "any"
+expression = '''resp_body="javax.faces.ViewState"'''
+notes = "source: extract_rules.yaml #236; category: Maybe Vulnerability"
+
+[[rules]]
+id = "md-237-upload-form"
+name = "Upload Form"
+category = "线索"
+severity = "medium"
+scope = "any"
+expression = '''resp_body="type=\"file\""'''
+notes = "source: extract_rules.yaml #237; category: Maybe Vulnerability"
+
+[[rules]]
+id = "md-238-jsonp-response"
+name = "JSONP Response"
+category = "线索"
+severity = "medium"
+scope = "any"
+expression = '''resp_body ~= "^[\r\n]*((?:[\w\-]+?&&)?[\w\-]+?\(\s*?\{)"'''
+notes = "source: extract_rules.yaml #238; category: Maybe Vulnerability"
+
+[[rules]]
+id = "md-239-source-map"
+name = "Source Map"
+category = "线索"
+severity = "medium"
+scope = "any"
+expression = '''(mime_type="script" || url_ext="js") && resp_body~="\n(/[/*]# sourceMappingURL=(?:(?:[\w\-\.]+\.js\.map)|(?:data:[\w\-;/]+,[a-zA-Z0-9+/=]{12,})))"'''
+notes = "source: extract_rules.yaml #239; category: Maybe Vulnerability"
+
+[[rules]]
+id = "md-240-webpack-source-map"
+name = "Webpack Source Map"
+category = "线索"
+severity = "medium"
+scope = "any"
+expression = '''(mime_type="script" || url_ext="js") && resp_body~="\\\\n(//# sourceURL=webpack://[\w\-\.\?/@!()%]+)\"\);\\n"'''
+notes = "source: extract_rules.yaml #240; category: Maybe Vulnerability"
+
+[[rules]]
+id = "md-241-create-script"
+name = "Create Script"
+category = "线索"
+severity = "medium"
+scope = "any"
+expression = '''resp_body="createElement(\"script\")"'''
+notes = "source: extract_rules.yaml #241; category: Maybe Vulnerability"
+
+[[rules]]
+id = "md-242-rce-parameters"
+name = "RCE Parameters"
+category = "参数线索"
+severity = "info"
+scope = "any"
+expression = '''param_name=="cmd" || param_name=="exec" || param_name=="command" || param_name=="execute" || param_name=="ping" || param_name=="query" || param_name=="jump" || param_name=="code" || param_name=="reg" || param_name=="do" || param_name=="func" || param_name=="arg" || param_name=="option" || param_name=="load" || param_name=="process" || param_name=="step" || param_name=="read" || param_name="function" || param_name=="feature" || param_name=="exe" || param_name=="module" || param_name=="payload" || param_name=="run" || param_name=="daemon" || param_name=="upload" || param_name=="dir" || param_name=="download" || param_name=="log" || param_name=="ip" || param_name=="cli"'''
+notes = "source: extract_rules.yaml #242; category: Parameter"
+
+[[rules]]
+id = "md-243-sqli-parameters"
+name = "SQLi Parameters"
+category = "参数线索"
+severity = "info"
+scope = "any"
+expression = '''param_name="order" || param_name="column" || param_name="sort" || param_name=="filter" || param_name=="sql" || param_value=="desc" || param_value=="asc" || param_value~=" desc$" || param_value~=" asc$"'''
+notes = "source: extract_rules.yaml #243; category: Parameter"
+
+[[rules]]
+id = "md-244-file-parameters"
+name = "File Parameters"
+category = "参数线索"
+severity = "info"
+scope = "any"
+expression = '''param_name="file" || param_name="path" || param_name=="fname" || param_value~="\.(pdf|doc|docx|xls|xlsx|txt|jpg|jpeg|png|html)$" || ((url_path="download" || url_path="getFile") && url_ext!="js")'''
+notes = "source: extract_rules.yaml #244; category: Parameter"
+
+[[rules]]
+id = "md-245-debug-logic-parameters"
+name = "Debug Logic Parameters"
+category = "参数线索"
+severity = "info"
+scope = "any"
+expression = '''param_name="access" || param_name="adm" || param_name="admin" || param_name="alter" || param_name="cfg" || param_name="clone" || param_name="config" || param_name="create" || param_name="dbg" || param_name="debug" || param_name="delete" || param_name="disable" || param_name="edit" || param_name="enable" || param_name="exec" || param_name="execute" || param_name="grant" || param_name="load" || param_name="make" || param_name="modify" || param_name="rename" || param_name="reset" || param_name="root" || param_name="shell" || param_name="test" || param_name="toggl"'''
+notes = "source: extract_rules.yaml #245; category: Parameter"
+
+[[rules]]
+id = "md-246-url-parameters"
+name = "URL Parameters"
+category = "参数线索"
+severity = "info"
+scope = "any"
+expression = '''param_value ~= "[A-Za-z]+?://.*"'''
+notes = "source: extract_rules.yaml #246; category: Parameter"
+
+[[rules]]
+id = "md-247-dos-parameters"
+name = "DoS Parameters"
+category = "参数线索"
+severity = "info"
+scope = "any"
+expression = '''param_name="size" || param_name="page" || param_name="num" || param_name="limit" || param_name="start" || param_name="end" || param_name="count" || param_name=="height" || param_name=="width"'''
+notes = "source: extract_rules.yaml #247; category: Parameter"
+
+[[rules]]
+id = "md-248-email"
+name = "Email"
+category = "基本信息"
+severity = "medium"
+scope = "response"
+regex = '''(?i)(([a-z0-9][_|\.])*[a-z0-9]+@([a-z0-9][-|_|\.])*[a-z0-9]+\.((?!js|css|jpg|jpeg|png|ico)[a-z]{2,}))'''
+notes = "source: extract_rules.yaml #248; category: Basic Information"
+
+[[rules]]
+id = "md-249-chinese-idcard"
+name = "Chinese IDCard"
+category = "基本信息"
+severity = "medium"
+scope = "response"
+regex = '''[^0-9]((\d{8}(0\d|10|11|12)([0-2]\d|30|31)\d{3}$)|(\d{6}(18|19|20)\d{2}(0[1-9]|10|11|12)([0-2]\d|30|31)\d{3}(\d|X|x)))[^0-9]'''
+notes = "source: extract_rules.yaml #249; category: Basic Information"
+
+[[rules]]
+id = "md-250-chinese-mobile-number"
+name = "Chinese Mobile Number"
+category = "基本信息"
+severity = "medium"
+scope = "response"
+regex = '''[^\w]((?:(?:\+|00)86)?1(?:(?:3[\d])|(?:4[5-79])|(?:5[0-35-9])|(?:6[5-7])|(?:7[0-8])|(?:8[\d])|(?:9[189]))\d{8})[^\w]'''
+notes = "source: extract_rules.yaml #250; category: Basic Information"
+
+[[rules]]
+id = "md-251-internal-ip-address"
+name = "Internal IP Address"
+category = "基本信息"
+severity = "medium"
+scope = "response"
+regex = '''[^0-9.]((127\.0\.0\.1)|(10\.\d{1,3}\.\d{1,3}\.\d{1,3})|(172\.((1[6-9])|(2\d)|(3[01]))\.\d{1,3}\.\d{1,3})|(192\.168\.\d{1,3}\.\d{1,3}))'''
+notes = "source: extract_rules.yaml #251; category: Basic Information"
+
+[[rules]]
+id = "md-252-mac-address"
+name = "MAC Address"
+category = "基本信息"
+severity = "medium"
+scope = "response"
+regex = '''(^([a-fA-F0-9]{2}(:[a-fA-F0-9]{2}){5})|[^a-zA-Z0-9:]([a-fA-F0-9]{2}(:[a-fA-F0-9]{2}){5})[^a-zA-Z0-9:])'''
+notes = "source: extract_rules.yaml #252; category: Basic Information"
+
+[[rules]]
+id = "md-253-chinese-bank-card-id"
+name = "Chinese Bank Card ID"
+category = "基本信息"
+severity = "medium"
+scope = "response"
+enabled = false
+regex = '''[^0-9]([1-9]\d{12,18})[^0-9]'''
+notes = "source: extract_rules.yaml #253; category: Basic Information"
+
+[[rules]]
+id = "md-254-cloud-key"
+name = "Cloud Key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)[^\w]((accesskeyid)|(accesskeysecret)|(LTAI[a-z0-9]{12,20}))'''
+notes = "source: extract_rules.yaml #254; category: Sensitive Information"
+
+[[rules]]
+id = "md-255-amazon-aws-url"
+name = "Amazon AWS URL"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''(((([a-zA-Z0-9._-]+\.s3|s3)(\.|\-)+[a-zA-Z0-9._-]+|[a-zA-Z0-9._-]+\.s3|s3)\.amazonaws\.com)|(s3:\/\/[a-zA-Z0-9-\.\_]+)|(s3.console.aws.amazon.com\/s3\/buckets\/[a-zA-Z0-9-\.\_]+)|(amzn\.mws\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})|(ec2-[0-9-]+.cd-[a-z0-9-]+.compute.amazonaws.com)|(us[_-]?east[_-]?1[_-]?elb[_-]?amazonaws[_-]?com))'''
+notes = "source: extract_rules.yaml #255; category: Sensitive Information"
+
+[[rules]]
+id = "md-256-amazon-aws-accesskey-id"
+name = "Amazon AWS AccessKey ID"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''[^0-9a-zA-Z]((aws(.{0,20})?['\"][0-9a-zA-Z\/+]{40}['\"])|((A3T[A-Z0-9]|AKIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[a-zA-Z0-9]{16}))[^0-9a-zA-Z]'''
+notes = "source: extract_rules.yaml #256; category: Sensitive Information"
+
+[[rules]]
+id = "md-257-amazon-aws-region"
+name = "Amazon AWS Region"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''((us(-gov)?|ap|ca|cn|eu|sa)-(central|(north|south)?(east|west)?)-\d)'''
+notes = "source: extract_rules.yaml #257; category: Sensitive Information"
+
+[[rules]]
+id = "md-258-ssh-private-key"
+name = "SSH Private Key"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''([-]+BEGIN [^\s]+ PRIVATE KEY[-])'''
+notes = "source: extract_rules.yaml #258; category: Sensitive Information"
+
+[[rules]]
+id = "md-259-windows-file-dir-path"
+name = "Windows File/Dir Path"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''[^\w]((?:[a-zA-Z]:(?:\\+[\u4e00-\u9fa5\w\-\. ]+)+)|(?:[a-zA-Z]:(?:(?:\\?/)+[\u4e00-\u9fa5\w\\\-\. ]+)+))'''
+notes = "source: extract_rules.yaml #259; category: Sensitive Information"
+
+[[rules]]
+id = "md-260-linux-file-dir-path"
+name = "Linux File/Dir Path"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''[\s\t:><|\(\)\[\}\"'](\\?\/(var|www|usr|Users|tmp|etc|home|mnt|mount|root|proc|opt|data)(?:\\?\/+[\u4e00-\u9fa5\w\.\-]+)+(\.\w+)?)'''
+notes = "source: extract_rules.yaml #260; category: Sensitive Information"
+
+[[rules]]
+id = "md-261-password-field"
+name = "Password Field"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''(?i)((|'|")([p](ass|wd|asswd|assword))(|'|")(:|=)( |)('|")(.*?)('|")(|,))'''
+notes = "source: extract_rules.yaml #261; category: Sensitive Information"
+
+[[rules]]
+id = "md-262-username-field"
+name = "Username Field"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''(?i)((|'|")(([u](ser|name|ame|sername))|(account))(|'|")(:|=)( |)('|")(.*?)('|")(|,))'''
+notes = "source: extract_rules.yaml #262; category: Sensitive Information"
+
+[[rules]]
+id = "md-263-wecom-key"
+name = "WeCom Key"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''([c|C]or[p|P]id|[c|C]orp[s|S]ecret)'''
+notes = "source: extract_rules.yaml #263; category: Sensitive Information"
+
+[[rules]]
+id = "md-264-jdbc-connection"
+name = "JDBC Connection"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)(jdbc:[a-z:]+://[a-z0-9\.\-_:;=/@?,&]+)'''
+notes = "source: extract_rules.yaml #264; category: Sensitive Information"
+
+[[rules]]
+id = "md-265-git-url"
+name = "Git URL"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''(?i)((git(?:\+https?)?://[a-z0-9\\./?&-_=@:#]+)|(https?://[a-z0-9.-_@:]+?/[a-z0-9\\./-_]+\.git))'''
+notes = "source: extract_rules.yaml #265; category: Sensitive Information"
+
+[[rules]]
+id = "md-266-authorization-header"
+name = "Authorization Header"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''(?i)((basic [a-z0-9=:_\+\/-]{5,100})|(bearer [a-z0-9_.=:_\+\/-]{5,100}))'''
+notes = "source: extract_rules.yaml #266; category: Sensitive Information"
+
+[[rules]]
+id = "md-267-github-access-token"
+name = "Github Access Token"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''(?i)([a-z0-9_-]*:[a-z0-9_\-]+@github\.com*)'''
+notes = "source: extract_rules.yaml #267; category: Sensitive Information"
+
+[[rules]]
+id = "md-268-microsoft-teams-webhook"
+name = "Microsoft Teams Webhook"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''(?i)(https://outlook\.office\.com/webhook/[a-z0-9@-]+/IncomingWebhook/[a-z0-9-]+/[a-z0-9-]+)'''
+notes = "source: extract_rules.yaml #268; category: Sensitive Information"
+
+[[rules]]
+id = "md-269-zoho-webhook"
+name = "Zoho Webhook"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''(?i)(https://creator\.zoho\.com/api/[a-z0-9/_.-]+\?authtoken=[a-z0-9]+)'''
+notes = "source: extract_rules.yaml #269; category: Sensitive Information"
+
+[[rules]]
+id = "md-270-sonarqube-token"
+name = "Sonarqube Token"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''(?i)(sonar.{0,50}(?:"|\'|`)?[0-9a-f]{40}(?:"|\'|`)?)'''
+notes = "source: extract_rules.yaml #270; category: Sensitive Information"
+
+[[rules]]
+id = "md-271-sensitive-field"
+name = "Sensitive Field"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''(?i)((|'|")([\w]{0,10})((key)|(secret)|(token)|(config)|(auth)|(access)|(admin))(|'|")(:|=)(|)('|")(.*?)('|")(|,))'''
+notes = "source: extract_rules.yaml #271; category: Sensitive Information"
+
+[[rules]]
+id = "md-272-leaked-credentials"
+name = "Leaked Credentials"
+category = "敏感信息"
+severity = "medium"
+scope = "response"
+regex = '''(?i)(((access_key|access_token|secretkey|accesskey|secret_key|test_user|admin_pass|admin_user|algolia_admin_key|algolia_api_key|alias_pass|alicloud_access_key|amazon_secret_access_key|amazonaws|ansible_vault_password|aos_key|api_key|api_key_secret|api_key_sid|api_secret|api.googlemaps AIza|apidocs|apikey|apiSecret|app_debug|app_id|app_key|app_log_level|app_secret|appkey|appkeysecret|application_key|appsecret|appspot|auth_token|authorizationToken|authsecret|aws_access|aws_access_key_id|aws_bucket|aws_key|aws_secret|aws_secret_key|aws_token|AWSSecretKey|b2_app_key|bashrc password|bintray_apikey|bintray_gpg_password|bintray_key|bintraykey|bluemix_api_key|bluemix_pass|browserstack_access_key|bucket_password|bucketeer_aws_access_key_id|bucketeer_aws_secret_access_key|built_branch_deploy_key|bx_password|cache_driver|cache_s3_secret_key|cattle_access_key|cattle_secret_key|certificate_password|ci_deploy_password|client_secret|client_zpk_secret_key|clojars_password|cloud_api_key|cloud_watch_aws_access_key|cloudant_password|cloudflare_api_key|cloudflare_auth_key|cloudinary_api_secret|cloudinary_name|codecov_token|config|conn.login|connectionstring|consumer_key|consumer_secret|credentials|cypress_record_key|database_password|database_schema_test|datadog_api_key|datadog_app_key|db_password|db_server|db_username|dbpasswd|dbpassword|dbuser|deploy_password|digitalocean_ssh_key_body|digitalocean_ssh_key_ids|docker_hub_password|docker_key|docker_pass|docker_passwd|docker_password|dockerhub_password|dockerhubpassword|dot-files|dotfiles|droplet_travis_password|dynamoaccesskeyid|dynamosecretaccesskey|elastica_host|elastica_port|elasticsearch_password|encryption_key|encryption_password|env.heroku_api_key|env.sonatype_password|eureka.awssecretkey)[a-z0-9_ .\-,]{0,25})(=|>|:=|\|\|:|<=|=>|:).{0,5}['\" ]([0-9a-zA-Z\-_=]{8,64})['\" ])'''
+notes = "source: extract_rules.yaml #272; category: Sensitive Information"
+
+[[rules]]
+id = "md-273-linkfinder"
+name = "LinkFinder"
+category = "Other"
+severity = "info"
+scope = "response"
+regex = '''(?:"|'|`)(((?:[a-zA-Z]{1,10}://|//)[^"'`/]{1,}\.[a-zA-Z]{2,}[^"'`]{0,})|((?:/|\.\./|\./)[^"'`><,;|*()%^/\\\[\]][^"'`><,;|()]{1,})|([a-zA-Z0-9_\-/]{1,}/[a-zA-Z0-9_\-/]{1,}\.(?:[a-zA-Z]{1,4}|action)(?:[\?|#][^"|'|`]{0,}|))|([a-zA-Z0-9_\-/]{1,}/[a-zA-Z0-9_\-/]{3,}(?:[\?|#][^"|'|`]{0,}|))|([a-zA-Z0-9_\-]{1,}\.(?:\w)(?:[\?|#][^"|'|`]{0,}|)))(?:"|'|`)'''
+notes = "source: extract_rules.yaml #273; category: Other"
+
+[[rules]]
+id = "md-274-html-notes"
+name = "HTML Notes"
+category = "Other"
+severity = "info"
+scope = "response"
+regex = '''(<!--[\s\S]*?-->)'''
+notes = "source: extract_rules.yaml #274; category: Other"
+
+[[rules]]
+id = "md-275-authorization-request"
+name = "Authorization Request"
+category = "Other"
+severity = "info"
+scope = "any"
+expression = '''req_header="\nToken:" || req_header="Authorization:" || param_value=="token"'''
+notes = "source: extract_rules.yaml #275; category: Other"
+
+[[rules]]
+id = "md-276-accesskey"
+name = "AccessKey"
+category = "敏感信息"
+severity = "low"
+scope = "response"
+regex = '''(['\"\ ](GOOG[\w\W]{10,30})['\"\ ]|(['\"\ ]AZ[A-Za-z0-9]{34,40}['\"\ ])|(['\"\ ]AKID[A-Za-z0-9]{13,20}['\"\ ])|(['\"\ ]AKIA[A-Za-z0-9]{16}['\"\ ])|(['\"\ ]IBM[A-Za-z0-9]{10,40}['\"\ ])|(['\"\ ]OCID[A-Za-z0-9]{10,40}['\"\ ])|(['\"\ ]LTAI[A-Za-z0-9]{12,20}['\"\ ])|(['\"\ ]AK[\w\W]{10,62}['\"\ ])|(['\"\ ]AK[A-Za-z0-9]{10,40}['\"\ ])|(['\"\ ]AK[A-Za-z0-9]{10,40}['\"\ ])|(['\"\ ]UC[A-Za-z0-9]{10,40}['\"\ ])|(['\"\ ]QY[A-Za-z0-9]{10,40}['\"\ ])|(['\"\ ]KS3[A-Za-z0-9]{10,40}['\"\ ])|(['\"\ ]LTC[A-Za-z0-9]{10,60}['\"\ ])|(['\"\ ]YD[A-Za-z0-9]{10,60}['\"\ ])|(['\"\ ]CTC[A-Za-z0-9]{10,60}['\"\ ])|(['\"\ ]YYT[A-Za-z0-9]{10,60}['\"\ ])|(['\"\ ]YY[A-Za-z0-9]{10,40}['\"\ ])|(['\"\ ]CI[A-Za-z0-9]{10,40}['\"\ ])|(['\"\ ]gcore[A-Za-z0-9]{10,30}['\"\ ]))'''
+notes = "source: extract_rules_extended.yaml #276; category: Sensitive Information"
+

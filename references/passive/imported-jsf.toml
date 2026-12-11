@@ -1,0 +1,390 @@
+# 由 tools/import_passive_rules.py 从公开规则包（jsf）批量生成。
+# 请勿手改: 改源规则后重跑导入；手写规则放 rules.toml。
+
+[[rules]]
+id = "jsf-001-aws-access-key-id-value"
+name = "AWS Access Key ID Value"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(A3T[A-Z0-9]|AKIA|AGPA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-002-aws-access-key-id"
+name = "AWS Access Key ID"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)((\"|'|`)?(aws)?_?(access)_?(key)?_?(id)?(\"|'|`)?\\s{0,50}(:|=>|=)\\s{0,50}(\"|'|`)?(A3T[A-Z0-9]|AKIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}(\"|'|`)?)'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-003-aws-account-id"
+name = "AWS Account ID"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)((\"|'|`)?(aws)?_?(account)_?(id)?(\"|'|`)?\\s{0,50}(:|=>|=)\\s{0,50}(\"|'|`)?[0-9]{4}-?[0-9]{4}-?[0-9]{4}(\"|'|`)?)'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-004-aws-secret-access-key"
+name = "AWS Secret Access Key"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''(?i)((\"|'|`)?(aws)?_?(secret)_?(access)?_?(key)?_?(id)?(\"|'|`)?\\s{0,50}(:|=>|=)\\s{0,50}(\"|'|`)?[A-Za-z0-9/+=]{40}(\"|'|`)?)'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-005-aws-session-token"
+name = "AWS Session Token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''(?i)((\"|'|`)?(aws)?_?(session)?_?(token)?(\"|'|`)?\\s{0,50}(:|=>|=)\\s{0,50}(\"|'|`)?[A-Za-z0-9/+=]{16,}(\"|'|`)?)'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-006-artifactory"
+name = "Artifactory"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)artifactory.{0,50}(\"|'|`)?[a-zA-Z0-9=]{112}(\"|'|`)?'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-007-codeclimate"
+name = "CodeClimate"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)codeclima.{0,50}(\"|'|`)?[0-9a-f]{64}(\"|'|`)?'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-008-facebook-access-token"
+name = "Facebook access token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''EAACEdEose0cBA[0-9A-Za-z]+'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-009-google-gcm-service-account"
+name = "Google (GCM) Service account"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''((\"|'|`)?type(\"|'|`)?\\s{0,50}(:|=>|=)\\s{0,50}(\"|'|`)?service_account(\"|'|`)?,?)'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-010-stripe-api-key"
+name = "Stripe API key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?:r|s)k_[live|test]_[0-9a-zA-Z]{24}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-011-google-oauth-key"
+name = "Google OAuth Key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''[0-9]+-[0-9A-Za-z_]{32}\.apps\.googleusercontent\.com'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-012-google-cloud-api-key"
+name = "Google Cloud API Key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''AIza[0-9A-Za-z\\-_]{35}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-013-google-oauth-access-token"
+name = "Google OAuth Access Token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''ya29\\.[0-9A-Za-z\\-_]+'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-014-picatic-api-key"
+name = "Picatic API key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''sk_[live|test]_[0-9a-z]{32}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-015-square-access-token"
+name = "Square Access Token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''sq0atp-[0-9A-Za-z\-_]{22}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-016-square-oauth-secret"
+name = "Square OAuth Secret"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''sq0csp-[0-9A-Za-z\-_]{43}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-017-paypal-braintree-access-token"
+name = "PayPal/Braintree Access Token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''access_token\$production\$[0-9a-z]{16}\$[0-9a-f]{32}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-018-amazon-mws-auth-token"
+name = "Amazon MWS Auth Token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''amzn\.mws\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-019-twilo-api-key"
+name = "Twilo API Key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''SK[0-9a-fA-F]{32}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-020-sendgrid-api-key"
+name = "SendGrid API Key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''SG\.[0-9A-Za-z\-_]{22}\.[0-9A-Za-z\-_]{43}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-021-mailgun-api-key"
+name = "MailGun API Key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''key-[0-9a-zA-Z]{32}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-022-mailchimp-api-key"
+name = "MailChimp API Key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''[0-9a-f]{32}-us[0-9]{12}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-023-ssh-password"
+name = "SSH Password"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''sshpass -p.*['|\"]'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-024-outlook-team"
+name = "Outlook team"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(https\\://outlook\\.office.com/webhook/[0-9a-f-]{36}\\@)'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-025-sauce-token"
+name = "Sauce Token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''(?i)sauce.{0,50}(\"|'|`)?[0-9a-f-]{36}(\"|'|`)?'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-026-slack-token"
+name = "Slack Token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''(xox[pboa]-[0-9]{12}-[0-9]{12}-[0-9]{12}-[a-z0-9]{32})'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-027-slack-webhook"
+name = "Slack Webhook"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''https://hooks.slack.com/services/T[a-zA-Z0-9_]{8}/B[a-zA-Z0-9_]{8}/[a-zA-Z0-9_]{24}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-028-sonarqube-docs-api-key"
+name = "SonarQube Docs API Key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)sonar.{0,50}(\"|'|`)?[0-9a-f]{40}(\"|'|`)?'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-029-hockeyapp"
+name = "HockeyApp"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)hockey.{0,50}(\"|'|`)?[0-9a-f]{32}(\"|'|`)?'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-030-username-and-password-in-uri"
+name = "Username and password in URI"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''([\w+]{1,24})(://)([^$<]{1})([^\s";]{1,}):([^$<]{1})([^\s";/]{1,})@[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,24}([^\s]+)'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-031-nuget-api-key"
+name = "NuGet API Key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''oy2[a-z0-9]{43}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-032-stackhawk-api-key"
+name = "StackHawk API Key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''hawk\.[0-9A-Za-z\-_]{20}\.[0-9A-Za-z\-_]{20}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-033-contains-a-private-key"
+name = "Contains a private key"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''-----BEGIN (EC|RSA|DSA|OPENSSH|PGP) PRIVATE KEY'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-034-wp-config"
+name = "WP-Config"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''define(.{0,20})?(DB_CHARSET|NONCE_SALT|LOGGED_IN_SALT|AUTH_SALT|NONCE_KEY|DB_HOST|DB_PASSWORD|AUTH_KEY|SECURE_AUTH_KEY|LOGGED_IN_KEY|DB_NAME|DB_USER)(.{0,20})?['|"].{10,120}['|"]'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-035-aws-cred-file-info"
+name = "AWS cred file info"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)(aws_access_key_id|aws_secret_access_key)(.{0,20})?=.[0-9a-zA-Z\/+]{20,40}'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-036-facebook-secret-key"
+name = "Facebook Secret Key"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''(?i)(facebook|fb)(.{0,20})?['\"][0-9a-f]{32}['\"]'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-037-facebook-client-id"
+name = "Facebook Client ID"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)(facebook|fb)(.{0,20})?['\"][0-9]{13,17}['\"]'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-038-twitter-secret-key"
+name = "Twitter Secret Key"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''(?i)twitter(.{0,20})?['\"][0-9a-z]{35,44}['\"]'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-039-twitter-client-id"
+name = "Twitter Client ID"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)twitter(.{0,20})?['\"][0-9a-z]{18,25}['\"]'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-040-github-key"
+name = "Github Key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)github(.{0,20})?['\"][0-9a-zA-Z]{35,40}['\"]'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-041-heroku-api-key"
+name = "Heroku API key"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)heroku(.{0,20})?['"][0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}['"]'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-042-linkedin-client-id"
+name = "Linkedin Client ID"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''(?i)linkedin(.{0,20})?['\"][0-9a-z]{12}['\"]'''
+notes = "source: jsf_signatures.yaml; part: contents"
+
+[[rules]]
+id = "jsf-043-linkedin-secret-key"
+name = "LinkedIn Secret Key"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''(?i)linkedin(.{0,20})?['\"][0-9a-z]{16}['\"]'''
+notes = "source: jsf_signatures.yaml; part: contents"
+

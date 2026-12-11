@@ -1,0 +1,163 @@
+# 由 tools/import_passive_rules.py 从公开规则包（agentleak）批量生成。
+# 请勿手改: 改源规则后重跑导入；手写规则放 rules.toml。
+
+[[rules]]
+id = "lake-001-aws-access-key"
+name = "AWS Access Key ID"
+category = "敏感信息"
+severity = "critical"
+scope = "any"
+regex = '''\b(A3T[A-Z0-9]|AKIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}\b'''
+keywords = ["akia", "a3t", "agpa", "aida", "aroa", "aipa", "anpa", "anva", "asia"]
+notes = "source: agentleak-default.toml; id: aws-access-key; provider: AWS IAM; keywords: akia,a3t,agpa,aida,aroa,aipa"
+
+[[rules]]
+id = "lake-002-aws-secret-key"
+name = "AWS Secret Access Key assignment"
+category = "敏感信息"
+severity = "critical"
+scope = "any"
+regex = '''(?i)aws.{0,30}?["'][A-Za-z0-9/+=]{40}["']'''
+keywords = ["aws"]
+notes = "source: agentleak-default.toml; id: aws-secret-key; provider: AWS IAM; keywords: aws"
+
+[[rules]]
+id = "lake-003-google-api-key"
+name = "Google API key"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''\bAIza[0-9A-Za-z_-]{35}\b'''
+keywords = ["aiza"]
+notes = "source: agentleak-default.toml; id: google-api-key; provider: Google Cloud; keywords: aiza"
+
+[[rules]]
+id = "lake-004-gcp-service-account"
+name = "Google service account JSON (embedded private key)"
+category = "敏感信息"
+severity = "critical"
+scope = "any"
+regex = '''"type"\s*:\s*"service_account"'''
+keywords = ["service_account"]
+notes = "source: agentleak-default.toml; id: gcp-service-account; provider: Google Cloud IAM; keywords: service_account"
+
+[[rules]]
+id = "lake-005-anthropic-api-key"
+name = "Anthropic API key"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''\bsk-ant-(api|admin)?-?[A-Za-z0-9_-]{20,}\b'''
+keywords = ["sk-ant"]
+notes = "source: agentleak-default.toml; id: anthropic-api-key; provider: Anthropic; keywords: sk-ant"
+
+[[rules]]
+id = "lake-006-openai-api-key"
+name = "OpenAI API key"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''\bsk-(proj-|svcacct-)?(?!ant-)(?![a-f0-9]{32}\b)[A-Za-z0-9_-]{20,}\b'''
+keywords = ["sk-"]
+notes = "source: agentleak-default.toml; id: openai-api-key; provider: OpenAI; keywords: sk-"
+
+[[rules]]
+id = "lake-007-deepseek-api-key"
+name = "DeepSeek API key"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''\bsk-[a-f0-9]{32}\b'''
+keywords = ["sk-"]
+notes = "source: agentleak-default.toml; id: deepseek-api-key; provider: DeepSeek; keywords: sk-"
+
+[[rules]]
+id = "lake-008-github-token"
+name = "GitHub token (classic, fine-grained, OAuth, refresh)"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''\b(gh[pousr]_[A-Za-z0-9]{36,255}|github_pat_[A-Za-z0-9_]{22,})\b'''
+keywords = ["ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_"]
+notes = "source: agentleak-default.toml; id: github-token; provider: GitHub; keywords: ghp_,gho_,ghu_,ghs_,ghr_,github_pat_"
+
+[[rules]]
+id = "lake-009-gitlab-token"
+name = "GitLab personal access token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''\bglpat-[A-Za-z0-9_-]{20,}\b'''
+keywords = ["glpat-"]
+notes = "source: agentleak-default.toml; id: gitlab-token; provider: GitLab; keywords: glpat-"
+
+[[rules]]
+id = "lake-010-npm-token"
+name = "npm access token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''\bnpm_[A-Za-z0-9]{36,255}\b'''
+keywords = ["npm_"]
+notes = "source: agentleak-default.toml; id: npm-token; provider: npm; keywords: npm_"
+
+[[rules]]
+id = "lake-011-pypi-token"
+name = "PyPI API token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''\bpypi-AgEIcHlwaS5vcmc[A-Za-z0-9_-]{20,}\b'''
+keywords = ["pypi-agei"]
+notes = "source: agentleak-default.toml; id: pypi-token; provider: PyPI; keywords: pypi-agei"
+
+[[rules]]
+id = "lake-012-slack-token"
+name = "Slack token"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''\bxox[baprs]-[A-Za-z0-9-]{10,}\b'''
+keywords = ["xoxb-", "xoxa-", "xoxp-", "xoxr-", "xoxs-"]
+notes = "source: agentleak-default.toml; id: slack-token; provider: Slack; keywords: xoxb-,xoxa-,xoxp-,xoxr-,xoxs-"
+
+[[rules]]
+id = "lake-013-stripe-secret-key"
+name = "Stripe live secret key"
+category = "敏感信息"
+severity = "critical"
+scope = "any"
+regex = '''\b[sr]k_live_[A-Za-z0-9]{20,}\b'''
+keywords = ["sk_live_", "rk_live_"]
+notes = "source: agentleak-default.toml; id: stripe-secret-key; provider: Stripe; keywords: sk_live_,rk_live_"
+
+[[rules]]
+id = "lake-014-sendgrid-token"
+name = "SendGrid API key"
+category = "敏感信息"
+severity = "high"
+scope = "any"
+regex = '''\bSG\.[A-Za-z0-9_-]{16,32}\.[A-Za-z0-9_-]{16,64}\b'''
+keywords = ["sg."]
+notes = "source: agentleak-default.toml; id: sendgrid-token; provider: SendGrid; keywords: sg."
+
+[[rules]]
+id = "lake-016-pem-private-key"
+name = "Private key (PEM: RSA/EC/OpenSSH/PGP)"
+category = "敏感信息"
+severity = "critical"
+scope = "any"
+regex = '''-----BEGIN (RSA |EC |DSA |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY( BLOCK)?-----'''
+keywords = ["private key"]
+notes = "source: agentleak-default.toml; id: pem-private-key; provider: SSH/PGP; keywords: private key"
+
+[[rules]]
+id = "lake-017-jwt"
+name = "JSON Web Token"
+category = "敏感信息"
+severity = "medium"
+scope = "any"
+regex = '''\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b'''
+keywords = ["eyj"]
+notes = "source: agentleak-default.toml; id: jwt; keywords: eyj"
+
