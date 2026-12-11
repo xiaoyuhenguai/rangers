@@ -332,6 +332,12 @@ rangers ui --browser    # 浏览器模式，默认 http://127.0.0.1:7950
 
 首次进入 → 新建任务 → 填目标 → 导入一条流量（或粘贴请求）→ 开始执行。
 
+### 不想装环境？
+
+到 [Releases](https://github.com/xiaoyuhenguai/rangers/releases) 下载 Windows 免安装包
+（自带 Python 运行时与 Chromium，解压双击 `Rangers.exe`）。
+安装包由 GitHub Actions 在打 tag 时自动构建，不需要本地打包。
+
 ## 配置
 
 | 配置 | 说明 |
@@ -346,6 +352,21 @@ rangers ui --browser    # 浏览器模式，默认 http://127.0.0.1:7950
 
 ```bash
 rangers approvals grant <workspace> P3 --purpose "content discovery"
+```
+
+## 构建安装包
+
+本地想自己打一个也可以（需要 PyInstaller，脚本会自动装）：
+
+```bash
+python tools/pack/build_win.py --zip
+# 产物: dist/Rangers/（免安装目录）与 dist/Rangers-*.zip
+```
+
+打 tag 会触发 `.github/workflows/release.yml` 自动构建并上传到 Releases：
+
+```bash
+git tag v0.1.0 && git push origin v0.1.0
 ```
 
 ## 扩展
