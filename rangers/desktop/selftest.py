@@ -133,11 +133,14 @@ def run_selftest(verbose: bool = True) -> int:
         f"({'已随包携带' if frozen.bundled_browser_available() else '未随包'})")
 
     def path_layout() -> str:
-        base = frozen.app_dir()
+        base = str(frozen.app_dir())
+        bundle = str(frozen.bundle_dir())
         if frozen.is_frozen():
             for p in (project_root(), rangers_home(), workspace_root(), data_root()):
-                if not str(p).startswith(str(base)):
-                    raise AssertionError(f"{p} 不在程序目录下 (打包后必须用相对路径)")
+                root = str(p)
+                # 单文件 (onefile) 的只读资源落在 _MEIPASS (bundle_dir), onedir 在 exe 旁
+                if not (root.startswith(base) or root.startswith(bundle)):
+                    raise AssertionError(f"{p} 不在程序目录或包内 (打包后必须用相对路径)")
         return f"项目根={project_root()}"
 
     check("路径基准都在包内", path_layout)
@@ -158,15 +161,18 @@ def run_selftest(verbose: bool = True) -> int:
     check("配置文件", config_check)
 
     def resources() -> str:
-        refs = project_root() / "references"
+        refs = frozen.references_dir() if frozen.is_frozen() else project_root() / "references"
         knowledge = sorted(refs.glob("knowledge/[0-9]*.md")) if refs.is_dir() else []
+        methods = sorted(refs.glob("methodology/*.md")) if refs.is_dir() else []
         data = data_root()
         fps = list(data.glob("**/*.json")) if data.is_dir() else []
-        if not knowledge:
-            raise AssertionError(f"references/knowledge 为空: {refs}")
+        # 开源版不带私有 knowledge/ 目录, 只带 methodology → 两者有一个就算通过
+        if not (knowledge or methods):
+            raise AssertionError(f"references 下没有知识内容 (knowledge/methodology): {refs}")
         if not fps:
             raise AssertionError(f"data 目录没有指纹/规则 json: {data}")
-        return f"知识库 {len(knowledge)} 篇 · data {len(fps)} 个 json"
+        label = f"知识库 {len(knowledge)} 篇" if knowledge else f"方法论 {len(methods)} 篇"
+        return f"{label} · data {len(fps)} 个 json"
 
     check("随包只读资源", resources)
 

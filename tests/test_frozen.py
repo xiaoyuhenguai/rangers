@@ -75,19 +75,33 @@ def test_frozen_respects_env_override(fake_frozen, tmp_path, monkeypatch):
     assert rangers_home() == custom
 
 
-def test_frozen_takes_over_bundled_browser(fake_frozen, monkeypatch):
+def test_frozen_takes_over_bundled_browser(fake_frozen, monkeypatch, tmp_path):
     """包内带了 browsers/chromium-* → PLAYWRIGHT_BROWSERS_PATH 指向它。"""
+    import os
+
     base = fake_frozen
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "no-playwright-cache"))
+    monkeypatch.delenv("PLAYWRIGHT_BROWSERS_PATH", raising=False)
     assert frozen.bundled_browser_available() is False
     frozen.ensure_runtime_env()
-    assert "PLAYWRIGHT_BROWSERS_PATH" not in __import__("os").environ
+    assert "PLAYWRIGHT_BROWSERS_PATH" not in os.environ
 
     (base / "browsers" / "chromium-1234").mkdir(parents=True)
     assert frozen.bundled_browser_available() is True
     frozen.ensure_runtime_env()
+    assert os.environ["PLAYWRIGHT_BROWSERS_PATH"] == str(base / "browsers")
+
+
+def test_frozen_falls_back_to_system_playwright_cache(fake_frozen, monkeypatch, tmp_path):
+    """单文件 exe 没带内核 → 指向 %LOCALAPPDATA%\\ms-playwright, 不落到包内 .local-browsers。"""
     import os
 
-    assert os.environ["PLAYWRIGHT_BROWSERS_PATH"] == str(base / "browsers")
+    cache = tmp_path / "ms-playwright"
+    (cache / "chromium-1234").mkdir(parents=True)
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+    monkeypatch.delenv("PLAYWRIGHT_BROWSERS_PATH", raising=False)
+    frozen.ensure_runtime_env()
+    assert os.environ["PLAYWRIGHT_BROWSERS_PATH"] == str(cache)
 
 
 def test_frozen_resources_prefer_exe_side_then_bundle(fake_frozen):

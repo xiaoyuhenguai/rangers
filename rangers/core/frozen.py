@@ -210,8 +210,14 @@ def ensure_runtime_env() -> dict:
     os.environ.setdefault("RANGERS_HOME", str(base / "rangers-home"))
     browsers = browsers_dir()
     if bundled_browser_available():
-        # 只在内置内核存在时接管: 否则留给系统默认 (%LOCALAPPDATA%\ms-playwright)
+        # 内置内核存在 → 指向 exe 旁的 browsers/
         os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(browsers))
+    else:
+        # 单文件 exe 不带内核: playwright 在 frozen 下会默认找包内 `.local-browsers`
+        # (永远不存在)。这里显式指向系统缓存, 让装过 playwright 的机器直接复用。
+        system = Path(os.environ.get("LOCALAPPDATA") or str(Path.home())) / "ms-playwright"
+        if system.is_dir():
+            os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(system))
     for name in ("rangers-home", "projects", "workspace", "logs"):
         try:
             (base / name).mkdir(parents=True, exist_ok=True)

@@ -28,3 +28,6 @@ traffic/
 tmp/
 logs/
 rangers-probe-*/
+
+# 单文件打包产物
+dist-onefile/

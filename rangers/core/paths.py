@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 from urllib.parse import urlparse
 
-from rangers.core.frozen import app_dir, ensure_runtime_env
+from rangers.core.frozen import app_dir, bundle_dir, ensure_runtime_env
 
 DB_NAME = "pentest-state.sqlite"
 
@@ -70,8 +70,19 @@ def projects_root() -> Path:
 
 
 def data_root() -> Path:
-    """数据目录 (指纹规则/缓存): `[paths] data` 优先, 否则 `<项目根>/data`。"""
-    return resolve_project_path(_cfg_path("data"), DEFAULT_DATA_DIR)
+    """数据目录 (指纹规则/缓存): `[paths] data` 优先, 否则 `<项目根>/data`。
+
+    单文件 exe 模式下数据被内嵌在包里, exe 旁边没有 data/ 时回落到包内副本;
+    用户自己在 exe 旁放一份 data/ 仍然优先 (方便替换规则)。
+    """
+    configured = _cfg_path("data")
+    if configured:
+        return resolve_project_path(configured, DEFAULT_DATA_DIR)
+    beside = project_root() / DEFAULT_DATA_DIR
+    if beside.is_dir():
+        return beside
+    bundled = bundle_dir() / DEFAULT_DATA_DIR
+    return bundled if bundled.is_dir() else beside
 
 
 def display_path(path: Path | str) -> str:
