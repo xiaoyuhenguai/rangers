@@ -34,7 +34,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*.zip
-          generate_release_notes: true
-          fail_on_unmatched_files: true
+          fail_on_unmatched_files: true      # 不覆盖手写发行说明 (去掉 generate_release_notes)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
