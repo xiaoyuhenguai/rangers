@@ -673,7 +673,7 @@ register_task_type(TaskTypeSpec(
         FieldSpec(name="target_url", label="目标 URL", kind="url", required=True,
                   placeholder="https://target.example.com", help="须在授权范围内"),
         FieldSpec(name="objective", label="本次目标", kind="textarea", required=False,
-                  placeholder="找出可未授权访问的敏感数据/可越权接口，输出补天格式报告",
+                  placeholder="找出可未授权访问的敏感数据/可越权接口，输出漏洞报告",
                   help="填了就进入任务模式：agent 按目标自行推进，不用每轮说「继续」"),
         FieldSpec(name="forbidden", label="禁止项", kind="text", required=False,
                   placeholder="不做 SQL 注入(会封 IP)，不删业务数据",

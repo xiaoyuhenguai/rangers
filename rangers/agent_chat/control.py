@@ -49,7 +49,7 @@ def workflow_gap(repo, ws):
     reason = final_report_gate(repo, ws)
     if reason:
         return reason
-    if not (ws / "reports" / "butian-submission.json").is_file():
+    if not (ws / "reports" / "vuln-report.json").is_file():
         return "Final report has not been exported"
     return None
 

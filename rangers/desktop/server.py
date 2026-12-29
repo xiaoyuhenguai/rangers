@@ -2248,7 +2248,7 @@ def create_desktop_app() -> FastAPI:
                 "budget": budget, "tool_progress": tools, "execution": execution,
                 "current_task": next((t["id"] for t in tasks if t["status"] == "claimed"), None),
                 "pause_reason": reason,
-                "report_kind": "final" if (ws / "reports" / "butian-submission.json").is_file() and reason is None else "draft",
+                "report_kind": "final" if (ws / "reports" / "vuln-report.json").is_file() and reason is None else "draft",
                 "target": run["target_url"] if run else None,
                 "stage": dag.current_stage(repo) or "完成",
                 "stage_order": dag.stage_order(repo),
@@ -2714,8 +2714,8 @@ def create_desktop_app() -> FastAPI:
     @app.get("/api/tasks/{task:path}/report/{name}")
     def task_report(task: str, name: str):
         ws = _ws_from(task)
-        allowed = {"butian-draft": "butian-draft.md", "recon-summary": "recon-summary.md",
-               "butian-submission": "butian-submission.md",
+        allowed = {"vuln-draft": "vuln-draft.md", "recon-summary": "recon-summary.md",
+               "vuln-report": "vuln-report.md",
                "attack-plan": "attack-plan.md",
                "miniapp": "miniapp-report.md",
                "mobile": "mobile-report.md",

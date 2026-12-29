@@ -24,7 +24,7 @@ def ws(tmp_path):
 def test_mission_roundtrip(ws):
     data = mission.create(ws, objective="找出未授权可读的敏感接口",
                           target="http://target.test/", forbidden=["SQL 注入", "删除数据"],
-                          budget_hours=4, deliverable="补天格式报告")
+                          budget_hours=4, deliverable="漏洞报告")
     assert mission.load(ws)["objective"] == data["objective"]
     assert data["forbidden"] == ["SQL 注入", "删除数据"]
 

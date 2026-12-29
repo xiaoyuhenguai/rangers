@@ -20,7 +20,7 @@ from rangers.core import dag
 from rangers.core.state import StateRepo
 from rangers.graph.build import build_app, run_workflow
 from rangers.graph.guards import final_report_gate
-from rangers.report import butian
+from rangers.report import vuln_report
 
 
 @pytest.fixture()
@@ -95,7 +95,7 @@ def test_e2e_full_workflow(e2e_env):
     assert gate is None, f"报告门禁仍不可达: {gate}"
 
     # 显式正式导出 (模拟用户 `rangers report --final` / agent 的 report_export)
-    md, js = butian.generate(repo, ws, draft=False)
+    md, js = vuln_report.generate(repo, ws, draft=False)
     assert md.exists() and js.exists()
     data = json.loads(js.read_text(encoding="utf-8"))
     assert data["assessment_complete"] is True and data["gate_reason"] is None

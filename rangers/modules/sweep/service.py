@@ -292,6 +292,6 @@ def _write_summary(path: Path, plan: dict, stats: list[dict], *,
 
     lines += ["", "## 后续动作", "",
               "- 逐个: `rangers run <workspace>` / `rangers chat <workspace> --workflow`。",
-              "- 汇总报告: 各 workspace `reports/butian-submission.md`。",
+              "- 汇总报告: 各 workspace `reports/vuln-report.md`。",
               "- 失败目标: 检查 LLM 配置 (rangers.toml) 与网络后重跑。"]
     path.write_text("\n".join(lines), encoding="utf-8")

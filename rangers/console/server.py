@@ -24,7 +24,7 @@ from rangers.core.paths import DB_NAME
 from rangers.core.state import StateRepo
 
 REPORT_WHITELIST = {
-    "butian-submission": "butian-submission.md",
+    "vuln-report": "vuln-report.md",
     "recon-summary": "recon-summary.md",
 }
 
@@ -275,8 +275,8 @@ async function renderEvents() {
 }
 
 async function renderReport() {
-  $("#tab-title").textContent = "补天提交报告 (butian-submission.md)";
-  const r = await fetch("/api/report/butian-submission");
+  $("#tab-title").textContent = "漏洞报告 (vuln-report.md)";
+  const r = await fetch("/api/report/vuln-report");
   $("#tab-body").innerHTML = r.ok
     ? `<pre class="report">${esc(await r.text())}</pre>`
     : `<span class="err">报告尚未生成 (${r.status})</span>`;

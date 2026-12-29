@@ -9,7 +9,7 @@ from rangers.agents.report import run_report
 from rangers.config import RangersConfig
 from rangers.core.state import StateRepo
 from rangers.graph.guards import freeattack_gate, knowledge_gate
-from rangers.report import butian as butian_mod
+from rangers.report import vuln_report as vuln_mod
 
 
 def _ctx(repo, ws, task_id="test-001", role="tester") -> RunContext:
@@ -132,7 +132,7 @@ def test_freeattack_idempotent_and_empty_ws(tmp_path, target_server):
     repo.close()
 
 
-# ---- report: coverage 收口 + knowledge note + 补天报告 --------------------------
+# ---- report: coverage 收口 + knowledge note + 漏洞报告 --------------------------
 
 
 def test_report_preserves_gaps_and_writes_draft(tmp_path, target_server):
@@ -174,9 +174,9 @@ def test_report_preserves_gaps_and_writes_draft(tmp_path, target_server):
     notes = repo.list_knowledge_notes(role="injection-agent")
     assert notes == []
 
-    # 补天报告: 只收录 reproduced
-    md = tmp_path / "reports" / "butian-draft.md"
-    js = tmp_path / "reports" / "butian-draft.json"
+    # 漏洞报告: 只收录 reproduced
+    md = tmp_path / "reports" / "vuln-draft.md"
+    js = tmp_path / "reports" / "vuln-draft.json"
     assert md.is_file() and js.is_file()
     text = md.read_text(encoding="utf-8")
     assert "草稿" in text
@@ -190,41 +190,41 @@ def test_report_preserves_gaps_and_writes_draft(tmp_path, target_server):
     repo.close()
 
 
-# ---- butian 单元: 脱敏 / URL 清除 / 映射 ---------------------------------------
+# ---- vuln_report 单元: 脱敏 / URL 清除 / 映射 -----------------------------------
 
 
-def test_butian_redact_headers_and_secrets():
+def test_vuln_report_redact_headers_and_secrets():
     text = ("GET /x HTTP/1.1\n"
             "Authorization: Bearer supersecret123\n"
             "Cookie: sid=abcdef\n"
             "X-Custom: keep me\n")
-    out = butian_mod.redact(text, secrets=["supersecret123"])
+    out = vuln_mod.redact(text, secrets=["supersecret123"])
     assert "supersecret123" not in out
     assert "sid=abcdef" not in out
     assert "X-Custom: keep me" in out
     assert "已脱敏" in out
 
 
-def test_butian_brief_strips_urls():
-    assert "http" not in butian_mod._no_url("访问 http://x.com/a?b=1 可见数据")
-    assert "该接口" in butian_mod._no_url("访问 http://x.com/a 泄露")
+def test_vuln_report_brief_strips_urls():
+    assert "http" not in vuln_mod._no_url("访问 http://x.com/a?b=1 可见数据")
+    assert "该接口" in vuln_mod._no_url("访问 http://x.com/a 泄露")
 
 
-def test_butian_type_and_level_mapping():
-    assert butian_mod._type_of("sqli")[0] == "SQL注入"
-    assert butian_mod._type_of("idor")[0] == "越权访问（BOLA/IDOR）"
-    assert butian_mod._type_of("unknown-thing")[0] == "Web 安全漏洞"
-    assert butian_mod._level_of("critical") == "严重"
-    assert butian_mod._level_of("info") == "低危"
-    assert butian_mod._main_domain("https://www.example.co.cn/x") == "example.co.cn"
+def test_vuln_report_type_and_level_mapping():
+    assert vuln_mod._type_of("sqli")[0] == "SQL注入"
+    assert vuln_mod._type_of("idor")[0] == "越权访问（BOLA/IDOR）"
+    assert vuln_mod._type_of("unknown-thing")[0] == "Web 安全漏洞"
+    assert vuln_mod._level_of("critical") == "严重"
+    assert vuln_mod._level_of("info") == "低危"
+    assert vuln_mod._main_domain("https://www.example.co.cn/x") == "example.co.cn"
 
 
-def test_butian_testing_scope_flags_open_items(tmp_path):
+def test_vuln_report_testing_scope_flags_open_items(tmp_path):
     repo = StateRepo(tmp_path / "s.sqlite")
     repo.add_plan_item("pi-1", "route:h:GET:/a", "auth")
     repo.update_plan_item("pi-1", status="tested")
     repo.add_plan_item("pi-2", "route:h:GET:/b", "sqli")
-    lines = butian_mod._testing_scope(repo)
+    lines = vuln_mod._testing_scope(repo)
     assert any("auth" in l and "未达终态" in l for l in lines)
     assert any("sqli" in l and "未达终态" in l for l in lines)
     repo.close()

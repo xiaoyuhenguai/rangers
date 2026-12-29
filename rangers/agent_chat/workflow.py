@@ -657,7 +657,7 @@ def make_workflow_tools(repo: StateRepo, ws: Path, cfg: RangersConfig) -> list[S
 
     def report_export(final: bool = True) -> str:
         """导出报告: 正式导出必须先过报告门禁 (coverage + 每个发现的独立重放终态)。"""
-        from rangers.report import butian
+        from rangers.report import vuln_report
         from rangers.core import mission as mission_mod
         progress = mission_mod.progress(ws)
         incomplete = (progress["total"] > 0
@@ -674,13 +674,13 @@ def make_workflow_tools(repo: StateRepo, ws: Path, cfg: RangersConfig) -> list[S
                     pass
 
         if not final:
-            md, js = butian.generate(repo, ws, draft=True)
+            md, js = vuln_report.generate(repo, ws, draft=True)
             _append_mission(md)
             return _cap({"ok": True, "draft": True, "mission": progress,
                          "warning": warning or None,
                          "md": str(md.relative_to(ws)), "json": str(js.relative_to(ws))})
         try:
-            md, js = butian.generate(repo, ws, draft=False)
+            md, js = vuln_report.generate(repo, ws, draft=False)
         except ValueError as exc:
             from rangers.graph.guards import final_report_gate
             return _cap({"blocked": True, "reason": str(exc),

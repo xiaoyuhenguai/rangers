@@ -22,7 +22,7 @@ def seeded_repo(tmp_path):
     repo.db.commit()
     repo.add_finding("SQL injection in /search", "sqli", severity="high",
                      status="candidate", evidence=["ev-1", "ev-2"])
-    (ws / "reports" / "butian-submission.md").write_text("# 补天报告\n正文", encoding="utf-8")
+    (ws / "reports" / "vuln-report.md").write_text("# 漏洞报告\n正文", encoding="utf-8")
     yield ws, repo
     repo.close()
 
@@ -56,8 +56,8 @@ def test_report_whitelist_and_events(seeded_repo):
     ws, repo = seeded_repo
     client = TestClient(create_app(ws, RangersConfig()))
 
-    r = client.get("/api/report/butian-submission")
-    assert r.status_code == 200 and "补天报告" in r.text
+    r = client.get("/api/report/vuln-report")
+    assert r.status_code == 200 and "漏洞报告" in r.text
 
     assert client.get("/api/report/recon-summary").status_code == 404
     assert client.get("/api/report/evil").status_code == 404

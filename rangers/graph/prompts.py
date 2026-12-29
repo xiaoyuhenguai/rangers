@@ -106,7 +106,7 @@ quote 上下文 (字符串+数字) → boolean blind (真假差分) → WAF 主�
     "report-agent": """\
 你是 report-agent,负责最终报告。
 
-任务: 生成 reports/butian-submission.md (补天提交格式,中文,证据脱敏);
+任务: 生成 reports/vuln-report.md (漏洞报告格式,中文,证据脱敏);
 Testing Scope 只声明真正测过的类;coverage untested 清零或显式 waive;
 沉淀 knowledge note (每个产出发现的角色至少一条)。
 

@@ -1,8 +1,8 @@
-# 补天漏洞提交格式 — 最终漏洞报告模板（AI 约束）
+# 漏洞报告格式 — 最终漏洞报告模板（AI 约束）
 
-> 本文件是 上游平台 渗透测试**最终漏洞报告**的强制格式约束。
+> 本文件是渗透测试**最终漏洞报告**的强制格式约束。
 > 当 coverage 已闭合、任务终结、存在 reproduced/confirmed 的 finding 时，
-> 主 AI **必须**按此模板生成补天提交格式报告，写入 `<workspace>/reports/butian-submission.md`。
+> 主 AI **必须**按此模板生成最终漏洞报告，写入 `<workspace>/reports/vuln-report.md`。
 >
 > 核心原则：**每个字段都用真实测试证据填充，禁止臆造、禁止只写技术分类不写细节。**
 
@@ -17,37 +17,34 @@
 5. **漏洞标题格式固定**：`单位名称+漏洞类型`，如「某单位存在SQL注入漏洞」；单位名称默认「某单位」，漏洞类型必须用映射表中的中文名。
 6. **等级必须按映射表转换**：`critical→严重，high→高危，medium→中危，low/info→低危`。
 7. **厂商名称、所属行业、所属地区、厂商联系方式等报告无法推导的信息**：若用户已提供则使用；未提供则填`（待用户补充）`并单独列出待确认清单，**不得臆造**。
-8. 生成的报告覆盖写入 `reports/butian-submission.md`；同时输出结构化版本 `reports/butian-submission.json`（字段与补天表单一致，便于后续自动化提交）。
+8. 生成的报告覆盖写入 `reports/vuln-report.md`；同时输出结构化版本 `reports/vuln-report.json`（字段与报告字段一致，便于后续自动化处理）。
 
 ---
 
-## 二、补天表单字段 → 填写规则
+## 二、报告字段 → 填写规则
 
-| 补天字段 | 填写规则 | 数据来源 |
+| 报告字段 | 填写规则 | 数据来源 |
 |---|---|---|
 | 厂商名称 | 用户提供；未提供填`（待用户补充）` | 用户 / 授权信息 |
 | 厂商资产范围 | 默认「无限制」；用户限定资产时按其填写 | 用户 |
-| 域名或ip | **标准主域名**（去掉 `www.` 后的主域，如 `zhongantest.cn`） | `run.targetUrl` 提取 |
+| 域名或ip | **标准主域名**（去掉 `www.` 后的主域，如 `example.com`） | `run.targetUrl` 提取 |
 | 漏洞类别 | 固定「Web漏洞」 | 固定 |
 | 漏洞标题 | `单位名称 + 存在 + 中文漏洞名 + 漏洞` | 见漏洞类型映射表 |
 | 漏洞URL | 触发漏洞的具体 URL（`http(s)://` 开头），同一漏洞多个触发点用「+添加URL」并列 | `finding.targetUrl` + 实际请求 |
 | 漏洞类型 | 固定「事件型」 | 固定 |
 | 漏洞等级 | 见等级映射表 | `finding.severity` |
-| 参与的活动 | 未选择则填「未选择（默认不参与奖励计划）」 | 用户 |
-| 参与的任务 | 未选择则填「未选择（默认不参与）」 | 用户 |
 | 简要描述 | 中文 2–3 句，概述漏洞概况与影响，**不含 URL** | 从 `finding.description` 提炼中文 |
 | 详细细节 | 见「详细细节结构」 | 真实证据 |
 | 修复方案 | 按漏洞类型给针对性修复建议 | 见映射表「修复建议」 |
 | 所属行业 / 行业分类 | 用户提供；未提供填`（待补充）` | 用户 |
 | 所属地区 | 三级联动（省 / 市 / 区县），未提供填`（待补充）` | 用户 |
 | 厂商联系方式 | 用户提供；未提供填`（待补充）` | 用户 |
-| 匿名提交 | 默认勾选（平台显示为「带头大哥」）；用户另有要求则按其填写 | 用户 |
 
 ---
 
 ## 三、等级映射表
 
-| finding.severity | 补天等级 |
+| finding.severity | 危害等级 |
 |---|---|
 | `critical` | 严重 |
 | `high` | 高危 |
@@ -125,10 +122,10 @@
 
 ---
 
-## 六、报告整体结构（reports/butian-submission.md）
+## 六、报告整体结构（reports/vuln-report.md）
 
 ```
-# 补天漏洞提交报告
+# 漏洞报告
 
 ## 厂商信息（一次填写，整份报告通用）
 - 厂商名称：...
@@ -136,16 +133,13 @@
 - 域名或ip：<标准主域名>
 - 漏洞类别：Web漏洞
 - 漏洞类型：事件型
-- 参与的活动：未选择（默认不参与奖励计划）
-- 参与的任务：未选择（默认不参与）
 - 所属行业：...
 - 行业分类：...
 - 所属地区：省 / 市 / 区县
 - 厂商联系方式：...
-- 匿名提交：是
 
 ## 待确认清单
-- 未提供但补天表单必填的字段，逐条列出，请用户补充。
+- 未提供但报告必填的字段，逐条列出，请用户补充。
 
 ## 漏洞一：<漏洞标题>
 漏洞URL：<url>
@@ -166,21 +160,18 @@
 ## 七、完整示例（以「客户端可见性过滤绕过」为例）
 
 ```markdown
-# 补天漏洞提交报告
+# 漏洞报告
 
 ## 厂商信息
 - 厂商名称：某单位
 - 厂商资产范围：无限制
-- 域名或ip：jobhb.com
+- 域名或ip：example.com
 - 漏洞类别：Web漏洞
 - 漏洞类型：事件型
-- 参与的活动：未选择（默认不参与奖励计划）
-- 参与的任务：未选择（默认不参与）
 - 所属行业：（待用户补充）
 - 行业分类：（待用户补充）
 - 所属地区：（待用户补充）
 - 厂商联系方式：（待用户补充）
-- 匿名提交：是
 
 ## 待确认清单
 - [ ] 所属行业 / 行业分类
@@ -188,37 +179,37 @@
 - [ ] 厂商联系方式
 
 ## 漏洞一：某单位存在敏感信息泄露漏洞
-漏洞URL：https://www.jobhb.com/prod-api/open/Jobhb/getCommentListWithPage?visible=0
+漏洞URL：https://www.example.com/api/articles/list?visible=0
 漏洞等级：中危
 简要描述：
-某单位评论列表接口存在敏感信息泄露风险。该接口的 `visible` 参数由客户端直接控制，
-服务端未做强制校验，将 `visible` 由 1 改为 0 可读取未公开/未审核的招聘公告列表，
+某单位文章列表接口存在敏感信息泄露风险。该接口的 `visible` 参数由客户端直接控制，
+服务端未做强制校验，将 `visible` 由 1 改为 0 可读取未公开/未审核的文章列表，
 造成未授权信息泄露，建议尽快修复。
 
 详细细节：
 ### 一、漏洞概述
-`/prod-api/open/Jobhb/getCommentListWithPage` 用于返回评论/招聘公告分页列表，
-其中 `visible` 参数控制可见性过滤。该参数由客户端传入且服务端未强制校验：
-将 `visible=1`（公开）改为 `visible=0`（隐藏）后，接口返回了另一套数据（2422 字节，
-cmCommentId、commentTitle、createTime 等字段均不同），可访问未公开发布的公告。
+`/api/articles/list` 用于返回文章分页列表，其中 `visible` 参数控制可见性过滤。
+该参数由客户端传入且服务端未强制校验：将 `visible=1`（公开）改为 `visible=0`（隐藏）后，
+接口返回了另一套数据（2422 字节，id、title、createTime 等字段均不同），
+可访问未公开发布的内容。
 
 ### 二、受影响资产
-- 漏洞URL：https://www.jobhb.com/prod-api/open/Jobhb/getCommentListWithPage?visible=0
+- 漏洞URL：https://www.example.com/api/articles/list?visible=0
 - 漏洞类型：敏感信息泄露
 - 危害等级：中危
 - 发现方式：基线→单变量变异→重放→对比（证据驱动）
 
 ### 三、漏洞复现
-1. 发送基线请求，`visible=1`，返回 10 条公开公告（响应体 3988 字节）；
-2. 将 `visible` 改为 `0` 重放请求，返回另一套公告（响应体 2422 字节），
+1. 发送基线请求，`visible=1`，返回 10 条公开文章（响应体 3988 字节）；
+2. 将 `visible` 改为 `0` 重放请求，返回另一套文章（响应体 2422 字节），
    数据中可见 `"visible":"0"`，说明服务端未过滤隐藏数据；
-3. 对比发现两套数据的 cmCommentId / commentTitle / createTime 均不同，
+3. 对比发现两套数据的 id / title / createTime 均不同，
    文本相似度仅 32.41%，确认参数篡改导致返回了非公开数据。
 
 **请求包（Variant — visible=0）：**
 ```http
-GET /prod-api/open/Jobhb/getCommentListWithPage?pageNum=1&pageSize=10&typeIdArr=1&visible=0&orderByColumn=releaseTime&isAsc=desc HTTP/1.1
-Host: www.jobhb.com
+GET /api/articles/list?pageNum=1&pageSize=10&visible=0 HTTP/1.1
+Host: www.example.com
 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
 Accept: application/json
 Connection: close
@@ -229,7 +220,7 @@ Connection: close
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"total":69,"rows":[{"cmCommentId":"2401","commentTitle":"某高校劳务派遣制人员招聘公告","visible":"0","releaseTime":"2026-07-10 21:57:12"},...],"code":200,"msg":"查询成功"}
+{"total":69,"rows":[{"id":"2401","title":"示例文章","visible":"0","createTime":"2026-01-01 00:00:00"}],"code":200,"msg":"查询成功"}
 ```
 
 **基线/变异对比：**
@@ -238,11 +229,11 @@ HTTP 状态：200 → 200（未变化）
 Content-Type：application/json → application/json
 响应体：3523 字节 → 2422 字节（变化 -1101，-31.3%）
 文本相似度：32.4%
-发生变化的 JSON 路径：$.rows[0].cmCommentId、$.rows[0].commentTitle、$.rows[0].visible、... 共 80 处
+发生变化的 JSON 路径：$.rows[0].id、$.rows[0].title、$.rows[0].visible、... 共 80 处
 ```
 
 ### 四、漏洞影响
-攻击者可通过构造 `visible=0` 等参数读取未公开/未审核的招聘公告及评论数据，
+攻击者可通过构造 `visible=0` 等参数读取未公开/未审核的文章数据，
 造成敏感信息泄露；若结合遍历还可批量获取更多非公开数据。
 
 ### 五、修复建议
@@ -251,8 +242,7 @@ Content-Type：application/json → application/json
 3. 对 `visible` 等过滤参数做服务端白名单校验。
 ```
 
-> 上方示例中「某单位」仅为占位：提交时把单位名称换成真实厂商名（如「山东中安生物安全检测有限公司」），
-> 标题相应改为「山东中安生物安全检测有限公司存在敏感信息泄露漏洞」。
+> 上方示例中「某单位」「example.com」均为占位：提交时替换为真实单位名称与资产域名。
 
 ---
 
@@ -261,5 +251,5 @@ Content-Type：application/json → application/json
 1. 在 `pentest coverage` 闭合（untested=0）且任务终结后，才允许生成最终报告。
 2. 用 `pentest_state` 或 `pentest-report.json` 取 `status ∈ {reproduced, confirmed}` 的 findings。
 3. 对每条 finding 从 `evidence/<id>/` 提取真实请求/响应报文与 comparison 证据。
-4. 严格按本模板填充，写入 `reports/butian-submission.md`（同时写 `reports/butian-submission.json`）。
-5. 汇报给用户时：列出每条漏洞的标题 / URL / 等级 / 一句话影响，并提示补天表单必填但缺失的厂商字段（待确认清单）。
+4. 严格按本模板填充，写入 `reports/vuln-report.md`（同时写 `reports/vuln-report.json`）。
+5. 汇报给用户时：列出每条漏洞的标题 / URL / 等级 / 一句话影响，并提示报告必填但缺失的厂商字段（待确认清单）。

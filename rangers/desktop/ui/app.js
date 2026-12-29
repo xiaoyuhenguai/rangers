@@ -4801,7 +4801,7 @@ async function renderReports() {
   const reports = special[scheme] || [
     { key: "recon-summary", title: "攻击面总结" },
     { key: "attack-plan", title: "攻击计划" },
-    { key: "butian-submission", title: "补天提交报告" },
+    { key: "vuln-report", title: "漏洞报告" },
   ];
   body.innerHTML = `
     <div class="report-tabs">

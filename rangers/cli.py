@@ -594,18 +594,18 @@ def run(
 @app.command()
 def report(workspace: str = typer.Argument(..., help="工作区 (host 名或路径)"),
            draft: bool = typer.Option(True, "--draft/--final")) -> None:
-    """生成补天提交格式报告 (md + json),只收录 reproduced/confirmed"""
-    from rangers.report import butian as butian_mod
+    """生成漏洞报告 (md + json),只收录 reproduced/confirmed"""
+    from rangers.report import vuln_report as report_mod
 
     ws, repo = _open_repo(workspace)
     try:
-        md, js = butian_mod.generate(repo, ws, draft=draft)
+        md, js = report_mod.generate(repo, ws, draft=draft)
     except ValueError as exc:
         repo.close()
         console.print(str(exc))
         raise typer.Exit(1) from exc
     findings = [f for f in repo.list_findings() if f["status"] == "confirmed"]
-    console.print(f"[green]butian report:[/green] {len(findings)} findings")
+    console.print(f"[green]vuln report:[/green] {len(findings)} findings")
     console.print(f"  md:   {md.relative_to(ws)}")
     console.print(f"  json: {js.relative_to(ws)}")
     repo.close()

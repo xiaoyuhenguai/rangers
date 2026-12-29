@@ -377,7 +377,7 @@ git tag v0.1.0 && git push origin v0.1.0
 | 新方法论 | 放 `~/.rangers/knowledge/<pack>/`，界面上挂给某个角色 |
 | 新工具 | 写 Python 函数加 `@tool`，或用 `run_script` 现写现跑（批量模式只回摘要） |
 | 接 MCP | 支持 stdio / HTTP MCP server，工具自动并入工具面 |
-| 新报告格式 | 自定义 `report_export` 模板（补天 / 客户交付 / 等保） |
+| 新报告格式 | 自定义 `report_export` 模板（客户交付 / 等保 / 内部归档） |
 
 ## 目录结构
 

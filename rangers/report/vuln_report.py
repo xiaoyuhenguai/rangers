@@ -9,7 +9,7 @@ SEVERITY_MAP = {
     "critical": "严重", "high": "高危", "medium": "中危", "low": "低危", "info": "低危",
 }
 
-# vuln_class -> (中文漏洞名, 修复建议) — 对齐补天提交模板第四节映射表
+# vuln_class -> (中文漏洞名, 修复建议) — 对齐漏洞报告模板第四节映射表
 TYPE_MAP: dict[str, tuple[str, list[str]]] = {
     "sqli": ("SQL注入", [
         "使用参数化查询/预编译语句,严禁拼接 SQL;",
@@ -269,7 +269,7 @@ def generate(repo, ws: Path, *, draft: bool = True) -> tuple[Path, Path]:
     domain = _main_domain(target)
 
     header = [
-        "# 补天漏洞提交报告" + ("（草稿：评估未完成）" if draft else "（正式）"),
+        "# 漏洞报告" + ("（草稿：评估未完成）" if draft else "（正式）"),
         f"- 导出门禁：{reason or '通过'}",
         "## 待验证发现",
         *[f"- {f['id']} [{f['status']}] {f['title']}" + ("（待新规则复核）" if f["review_required"] else "") for f in pending],
@@ -282,13 +282,10 @@ def generate(repo, ws: Path, *, draft: bool = True) -> tuple[Path, Path]:
         f"- 域名或ip：{domain or '（待用户补充）'}",
         "- 漏洞类别：Web漏洞",
         "- 漏洞类型：事件型",
-        "- 参与的活动：未选择（默认不参与奖励计划）",
-        "- 参与的任务：未选择（默认不参与）",
         "- 所属行业：（待用户补充）",
         "- 行业分类：（待用户补充）",
         "- 所属地区：（待用户补充）",
         "- 厂商联系方式：（待用户补充）",
-        "- 匿名提交：是",
         "",
         "## Testing Scope（测试范围声明）",
         *_testing_scope(repo),
@@ -316,7 +313,7 @@ def generate(repo, ws: Path, *, draft: bool = True) -> tuple[Path, Path]:
 
     reports = ws / "reports"
     reports.mkdir(parents=True, exist_ok=True)
-    stem = "butian-draft" if draft else "butian-submission"
+    stem = "vuln-draft" if draft else "vuln-report"
     md = reports / f"{stem}.md"
     md.write_text(body, encoding="utf-8")
 
@@ -327,7 +324,7 @@ def generate(repo, ws: Path, *, draft: bool = True) -> tuple[Path, Path]:
             "name": "某单位", "asset_scope": target, "domain_or_ip": domain,
             "category": "Web漏洞", "type": "事件型",
             "industry": "（待用户补充）", "region": "（待用户补充）",
-            "contact": "（待用户补充）", "anonymous": True,
+            "contact": "（待用户补充）",
         },
         "pending_fields": ["厂商名称", "所属行业/行业分类", "所属地区", "厂商联系方式"],
         "findings": structured_findings,

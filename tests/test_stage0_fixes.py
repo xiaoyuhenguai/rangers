@@ -150,7 +150,7 @@ def test_report_export_blocks_with_gate_reason(repo, tmp_path):
 
     final = json.loads(tools["report_export"].invoke({"final": True}))
     assert final["blocked"] is True and final["gate_reason"]
-    assert not (tmp_path / "reports" / "butian-submission.md").exists()
+    assert not (tmp_path / "reports" / "vuln-report.md").exists()
 
 
 # ---- param_target: 基线必须真的含该参数 --------------------------------------

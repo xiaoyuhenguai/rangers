@@ -9,7 +9,7 @@ from rangers.config import RangersConfig
 from rangers.core.completion import item_result
 from rangers.core.state import StateRepo
 from rangers.graph.guards import completeness_gaps
-from rangers.report.butian import generate
+from rangers.report.vuln_report import generate
 
 
 @pytest.fixture
@@ -55,14 +55,14 @@ def test_draft_is_pure_and_final_blocked(repo, tmp_path):
     result = run_report(ctx)
     assert result.status == "blocked"
     assert list(repo.db._conn.iterdump()) == before
-    data = json.loads((tmp_path / "reports/butian-draft.json").read_text(encoding="utf-8"))
+    data = json.loads((tmp_path / "reports/vuln-draft.json").read_text(encoding="utf-8"))
     assert data["draft"] and not data["assessment_complete"]
     assert data["findings"] == []
     assert data["pending_findings"][0]["status"] == "reproduced"
     assert data["retest_items"][0]["item_id"] == "p1"
     with pytest.raises(ValueError, match="Final report blocked"):
         generate(repo, tmp_path, draft=False)
-    assert not (tmp_path / "reports/butian-submission.md").exists()
+    assert not (tmp_path / "reports/vuln-report.md").exists()
 
 
 def test_completeness_pauses_without_fabricating_results(repo, tmp_path):

@@ -185,7 +185,7 @@ class _RecordLedger(BaseModel):
 
 
 class _ReadReport(BaseModel):
-    name: str = Field(description="报告名: recon-summary / butian-submission / attack-plan / recon / mobile / miniapp / sweep")
+    name: str = Field(description="报告名: recon-summary / vuln-report / attack-plan / recon / mobile / miniapp / sweep")
     offset: int = Field(default=0, ge=0)
     limit: int = Field(default=3000, ge=1, le=4000)
     query: str = Field(default="", max_length=200)
@@ -599,7 +599,7 @@ def make_tools(repo: StateRepo, ws: Path, cfg: RangersConfig) -> list[Structured
     def read_report(name: str, offset: int = 0, limit: int = 3000, query: str = "") -> str:
         allowed = {
             "recon-summary": ws / "reports" / "recon-summary.md",
-            "butian-submission": ws / "reports" / "butian-submission.md",
+            "vuln-report": ws / "reports" / "vuln-report.md",
             "attack-plan": ws / "reports" / "attack-plan.md",
             **{name: ws / "reports" / f"{name}-report.md"
                for name in ("recon", "mobile", "miniapp", "sweep")},
@@ -845,7 +845,7 @@ def make_tools(repo: StateRepo, ws: Path, cfg: RangersConfig) -> list[Structured
         mk(record_ledger, "record_ledger",
            "记录测试技术结果到台账 (覆盖完整性靠它)", _RecordLedger),
         mk(read_report, "read_report",
-           "分页读取报告: recon-summary/butian-submission/attack-plan/recon/mobile/miniapp/sweep。"
+           "分页读取报告: recon-summary/vuln-report/attack-plan/recon/mobile/miniapp/sweep。"
            "offset/limit 为字符位置/页长，query 搜索关键词，使用 next_offset 继续读取。", _ReadReport),
         # 即兴脚本 (受控): 普通权限需人工批准, full access 直接执行
         mk(exec_script, "run_script",

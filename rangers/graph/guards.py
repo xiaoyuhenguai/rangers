@@ -378,7 +378,7 @@ TASK_EXIT_GATES: dict[str, list] = {
     "correlation-001": [lambda repo, ws: correlation_gate(repo)],
     "freeattack-001": [lambda repo, ws: freeattack_gate(repo)],
     "report-001": [lambda repo, ws: final_report_gate(repo, ws),
-                   lambda repo, ws: None if (ws / "reports" / "butian-submission.json").is_file() else "Final report has not been exported"],
+                   lambda repo, ws: None if (ws / "reports" / "vuln-report.json").is_file() else "Final report has not been exported"],
 }
 
 # 按角色附加的出口门禁 (复测任务等动态 task 也受同一纪律约束)

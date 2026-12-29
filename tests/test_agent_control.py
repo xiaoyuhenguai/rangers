@@ -142,7 +142,7 @@ def test_full_completion_requires_evidence_and_report(flow_env, monkeypatch):
     assert "No attack plan" in workflow_gap(repo, ws)
     monkeypatch.setattr("rangers.graph.guards.final_report_gate", lambda *args: None)
     assert "report" in workflow_gap(repo, ws)
-    (ws / "reports" / "butian-submission.json").write_text("{}", encoding="utf-8")
+    (ws / "reports" / "vuln-report.json").write_text("{}", encoding="utf-8")
     assert workflow_gap(repo, ws) is None
     model = ScriptedModel(script=[AIMessage(content="test"), AIMessage(content="Complete")])
     result = asyncio.run(build_chat_agent(RangersConfig(), repo, ws, model=model, workflow=True).ainvoke(

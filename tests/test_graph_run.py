@@ -74,11 +74,11 @@ def test_workflow_reaches_report_under_step_budget(e2e_ws):
         "SELECT COUNT(*) AS n FROM event WHERE kind='fingerprint.dbms'").fetchone()["n"] == 0
 
     # 草稿报告可生成, 且已包含结构化确认的发现
-    from rangers.report.butian import generate
+    from rangers.report.vuln_report import generate
     md, js = generate(repo, ws)
     assert md.is_file() and js.is_file()
     text = md.read_text(encoding="utf-8")
-    assert "补天漏洞提交报告" in text and "草稿" in text
+    assert "漏洞报告" in text and "草稿" in text
     assert "Testing Scope" in text
     assert "漏洞1：某单位存在" in text
 
