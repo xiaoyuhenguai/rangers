@@ -319,7 +319,7 @@ async function renderWelcome() {
         <div class="cnt">${(p.tasks || []).length} 个任务</div>
         <div class="time">${fmtTime(p.last_opened * 1000)}</div>
       </div>
-      <button class="del" data-del="${esc(p.id)}" title="从列表移除">🗑</button>
+      <button class="del" data-del="${esc(p.id)}" title="从列表移除">✕</button>
     </div>`).join("") : `
     <div class="empty" style="background:var(--panel);border:1px dashed var(--border-2);border-radius:12px">
       <div class="empty-terminal">${uiIcon("terminal")}</div><span>等待你的第一个任务</span><span class="empty-note">创建项目，开始探索攻击面。</span>
@@ -328,7 +328,7 @@ async function renderWelcome() {
   $("#app").innerHTML = `
   <div class="welcome">
     <header class="command-bar">
-      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">RANGERS<span class="brand-period">.</span></span></div>
+      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">Rangers<span class="brand-period">.</span></span></div>
       <div class="home-nav">
         <button class="btn" id="btn-agents">Agent 与编排</button>
         <button class="btn" id="btn-tools">工具</button>
@@ -339,49 +339,46 @@ async function renderWelcome() {
     </header>
     <section class="ops-hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span></span> AUTONOMOUS PENTEST AGENT</div>
-        <h1>洞察边界<span>掌控每一次<span class="hero-emphasis">突破</span><span class="terminal-cursor" aria-hidden="true">_</span></span></h1>
-        <p class="hero-description">从攻击面发现到漏洞验证，让每一步探索都有迹可循。<br>你的自主渗透测试工作台，已就位。</p>
-        <div class="hero-tags"><span>RECON</span><i>/</i><span>EXPLOIT</span><i>/</i><span>VERIFY</span><i>/</i><span>REPORT</span></div>
+        <h1>自主渗透测试工作台<span>每一步，都有<span class="hero-emphasis">证据</span>可循</span></h1>
+        <p class="hero-description">从攻击面发现到漏洞验证，自动推进完整测试流程。<br>每条结论都绑定真实请求与可回放证据。</p>
+        <div class="hero-tags"><span>攻击面测绘</span><i>·</i><span>计划测试</span><i>·</i><span>独立验证</span><i>·</i><span>报告导出</span></div>
       </div>
-      <div class="radar-panel" aria-hidden="true">
-        <div class="radar-caption">ATTACK SURFACE <span>[ VISUALIZATION ]</span></div>
-        <div class="radar">
-          <div class="radar-grid"></div><div class="radar-sweep"></div>
-          <div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div>
-          <div class="radar-axis axis-x"></div><div class="radar-axis axis-y"></div>
-          <span class="radar-point point-one"></span><span class="radar-point point-two"></span><span class="radar-point point-three"></span>
-          <span class="radar-core">${uiIcon("shield")}</span><span class="radar-coordinate">R / 360</span>
-        </div>
-        <div class="radar-footer"><span>DISCOVER. VALIDATE. REPEAT.</span><span class="signal-bars"><i></i><i></i><i></i><i></i><i></i></span></div>
-      </div>
+      <aside class="flow-card" aria-label="工作流程">
+        <div class="flow-head"><span>工作流程</span><span>9 个阶段 · 可断点续跑</span></div>
+        <ol class="flow-list">
+          <li><b>01</b><div><strong>攻击面发现</strong><span>路由、参数、文件与组件测绘</span></div></li>
+          <li><b>02</b><div><strong>计划与测试</strong><span>按攻击点派生用例并记录台账</span></div></li>
+          <li><b>03</b><div><strong>独立验证</strong><span>换身份重放，证据确认后才入库</span></div></li>
+          <li><b>04</b><div><strong>报告导出</strong><span>只收录已确认漏洞，报文脱敏</span></div></li>
+        </ol>
+      </aside>
     </section>
 
-    <div class="section-label"><span><b>01</b> 启动工作区</span><span>SELECT YOUR ENTRY POINT</span></div>
+    <div class="section-label"><span>启动工作区</span><span>选择一种方式进入项目</span></div>
 
     <div class="action-grid">
       <button class="action-card" data-act="temp">
-        <div class="action-top"><div class="icon">${uiIcon("bolt")}</div><span class="action-code">QUICK START</span>${uiIcon("arrow")}</div>
+        <div class="action-top"><div class="icon">${uiIcon("bolt")}</div>${uiIcon("arrow")}</div>
         <div class="t">创建临时项目</div>
         <div class="d">临时目录, 随手开测不落盘管理</div>
       </button>
       <button class="action-card" data-act="disk">
-        <div class="action-top"><div class="icon">${uiIcon("disk")}</div><span class="action-code">PERSISTENT</span>${uiIcon("arrow")}</div>
+        <div class="action-top"><div class="icon">${uiIcon("disk")}</div>${uiIcon("arrow")}</div>
         <div class="t">创建磁盘项目</div>
         <div class="d">指定目录长期保存, 报告证据归档</div>
       </button>
       <button class="action-card" data-act="open">
-        <div class="action-top"><div class="icon">${uiIcon("folder")}</div><span class="action-code">RESUME</span>${uiIcon("arrow")}</div>
+        <div class="action-top"><div class="icon">${uiIcon("folder")}</div>${uiIcon("arrow")}</div>
         <div class="t">打开已有项目</div>
         <div class="d">从磁盘目录或最近列表恢复</div>
       </button>
     </div>
 
     <div class="recent-wrap">
-      <div class="head"><h2><span class="section-index">02</span> 最近的项目 <span class="project-count">${String(projects.length).padStart(2, "0")}</span></h2><span class="hint">点击进入工作区 ${uiIcon("arrow")}</span></div>
+      <div class="head"><h2>最近的项目 <span class="project-count">${String(projects.length).padStart(2, "0")}</span></h2><span class="hint">点击进入工作区 ${uiIcon("arrow")}</span></div>
       <div class="recent-list">${recentHtml}</div>
     </div>
-    <footer class="ops-footer"><span>RANGERS <span class="console-mark">/</span> 自主渗透测试 Agent 系统</span><span>BUILT FOR THE UNKNOWN<span class="console-mark">_</span></span></footer>
+    <footer class="ops-footer"><span>Rangers · 自主渗透测试工作台</span><span>仅用于已获授权的安全测试</span></footer>
   </div>`;
 
   $$(".action-card").forEach(el =>
@@ -482,7 +479,7 @@ async function renderAgents() {
   $("#app").innerHTML = `
   <div class="welcome agents-page">
     <header class="command-bar">
-      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">RANGERS<span class="brand-period">.</span></span><span class="edition">NIGHT OPS</span></div>
+      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">Rangers<span class="brand-period">.</span></span></div>
       <div class="dash-actions">
         <button class="btn" id="ag-back">← 返回项目</button>
         <div class="seg" id="orch-seg">
@@ -510,12 +507,12 @@ async function renderAgents() {
     return;
   }
   $("#orch-body").innerHTML = `
-    <div class="section-label"><span><b>00</b> 对话 Agent</span><span>${chatAgents.length} 个 · 可在任务对话里切换</span></div>
+    <div class="section-label"><span>对话 Agent</span><span>${chatAgents.length} 个 · 可在任务对话里切换</span></div>
     <div class="agent-grid">${chatAgents.map(a => card(a, false)).join("")}</div>
     ${workers.length ? `
-      <div class="section-label" style="margin-top:26px"><span><b>01</b> 执行型 Agent</span><span>${workers.length} 个 · 绑定角色可接管阶段任务</span></div>
+      <div class="section-label" style="margin-top:26px"><span>执行型 Agent</span><span>${workers.length} 个 · 绑定角色可接管阶段任务</span></div>
       <div class="agent-grid">${workers.map(a => card(a, false)).join("")}</div>` : ""}
-    <div class="section-label" style="margin-top:26px"><span><b>02</b> 内置流程角色</span><span>${roles.length} 个只读模板 · 可克隆</span></div>
+    <div class="section-label" style="margin-top:26px"><span>内置流程角色</span><span>${roles.length} 个只读模板 · 可克隆</span></div>
     <div class="agent-grid">${roles.map(a => card(a, true)).join("")}</div>`;
 
   $$("[data-kb]").forEach(el => el.addEventListener("click", () => {
@@ -811,14 +808,14 @@ async function renderSkills() {
   $("#app").innerHTML = `
   <div class="welcome agents-page">
     <header class="command-bar">
-      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">RANGERS<span class="brand-period">.</span></span><span class="edition">NIGHT OPS</span></div>
+      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">Rangers<span class="brand-period">.</span></span></div>
       <div class="dash-actions">
         <button class="btn" id="skill-back">← 返回项目</button>
         <button class="btn" id="skill-import">导入 SKILL.md</button>
         <button class="btn primary" id="skill-new">＋ 新建 Skill</button>
       </div>
     </header>
-    <div class="section-label"><span><b>00</b> Skill 库</span><span>${items.length} 个 · agentskills.io 风格</span></div>
+    <div class="section-label"><span>Skill 库</span><span>${items.length} 个 · agentskills.io 风格</span></div>
     <div class="agent-grid">${items.map(card).join("") ||
       `<div class="empty" style="padding:40px">还没有 Skill — 新建或从 SKILL.md 导入。</div>`}</div>
   </div>`;
@@ -928,13 +925,13 @@ async function renderMcp() {
   $("#app").innerHTML = `
   <div class="welcome agents-page">
     <header class="command-bar">
-      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">RANGERS<span class="brand-period">.</span></span><span class="edition">NIGHT OPS</span></div>
+      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">Rangers<span class="brand-period">.</span></span></div>
       <div class="dash-actions">
         <button class="btn" id="mcp-back">← 返回项目</button>
         <button class="btn primary" id="mcp-new">＋ 新增 MCP</button>
       </div>
     </header>
-    <div class="section-label"><span><b>00</b> MCP Servers</span><span>${servers.length} 个 · 按 Agent 白名单可见</span></div>
+    <div class="section-label"><span>MCP Servers</span><span>${servers.length} 个 · 按 Agent 白名单可见</span></div>
     <div class="agent-grid">${servers.map(card).join("") ||
       `<div class="empty" style="padding:40px">还没有 MCP — 新增一个 stdio 或 HTTP server。</div>`}</div>
     <div class="lineage-note">配置保存在 ${esc(data.store_path || "")}；同名会覆盖 rangers.toml 里的 server。
@@ -1121,16 +1118,16 @@ async function renderTools() {
   $("#app").innerHTML = `
   <div class="welcome agents-page">
     <header class="command-bar">
-      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">RANGERS<span class="brand-period">.</span></span><span class="edition">NIGHT OPS</span></div>
+      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">Rangers<span class="brand-period">.</span></span></div>
       <div class="dash-actions">
         <button class="btn" id="tool-back">← 返回项目</button>
         <button class="btn primary" id="tool-new">＋ 新建自定义工具</button>
       </div>
     </header>
-    <div class="section-label"><span><b>00</b> 自定义工具</span><span>${tools.length} 个 · HTTP 走 scope/证据链, shell/script 走审批</span></div>
+    <div class="section-label"><span>自定义工具</span><span>${tools.length} 个 · HTTP 走 scope/证据链, shell/script 走审批</span></div>
     <div class="agent-grid">${tools.map(card).join("") ||
       `<div class="empty" style="padding:40px">还没有自定义工具 — 把常用接口封装成 HTTP 工具, 或登记受控脚本。</div>`}</div>
-    <div class="section-label" style="margin-top:26px"><span><b>01</b> 系统工具</span><span>按能力组绑定到 Agent · 自定义工具另有 allow/deny 与可见 Agent 双重门禁</span></div>
+    <div class="section-label" style="margin-top:26px"><span>系统工具</span><span>按能力组绑定到 Agent · 自定义工具另有 allow/deny 与可见 Agent 双重门禁</span></div>
     <div class="agent-grid">${groupCards}</div>
     <div class="lineage-note">注册表保存在 ${esc(data.store_path || "")}；修改后下一次 Agent 构建生效，无需重启。</div>
   </div>`;
@@ -1345,14 +1342,14 @@ async function renderDashboard() {
   $("#app").innerHTML = `
   <div class="welcome dash">
     <header class="command-bar">
-      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">RANGERS<span class="brand-period">.</span></span><span class="edition">NIGHT OPS</span></div>
+      <div class="brand"><div class="logo">${uiIcon("terminal")}</div><span class="wordmark">Rangers<span class="brand-period">.</span></span></div>
       <div class="dash-actions">
         <button class="btn" id="dash-refresh">刷新</button>
         <button class="btn" id="dash-back">← 返回项目</button>
       </div>
     </header>
 
-    <div class="section-label"><span><b>00</b> 全局总览</span><span>ALL PROJECTS · CROSS-TASK</span></div>
+    <div class="section-label"><span>全局总览</span><span>全部项目 · 跨任务视图</span></div>
     <div class="stat-grid dash-stats">
       ${statCard("项目 / 任务", `${fmtNum(t.projects)} / ${fmtNum(t.tasks)}`, `${fmtNum(t.active_tasks)} 个进行中`, "")}
       ${statCard("确认发现", fmtNum(f.confirmed), `候选 ${fmtNum(f.candidate)} · 严重 ${fmtNum(sev.critical)} · 高危 ${fmtNum(sev.high)}`, "c-red")}
@@ -1608,7 +1605,7 @@ function renderSidebar() {
 
   $(".sidebar").innerHTML = `
     <div class="top">
-      <div class="sidebar-brand">${uiIcon("terminal")}<span>RANGERS<span class="brand-period">.</span></span><small>OPS</small></div>
+      <div class="sidebar-brand">${uiIcon("terminal")}<span>Rangers<span class="brand-period">.</span></span></div>
       <button class="back" id="btn-back">← 返回</button>
       <button class="back" id="btn-global">全局总览</button>
       <div class="proj-name">${esc(p.name)}</div>
@@ -1730,7 +1727,7 @@ function renderMain() {
     .map(k => (k === "events" || k === "timeline") ? "runs" : k))]
     .filter(k => TAB_META[k]);
   const entry = spec.runnable
-    ? `<button class="btn run" id="btn-run" title="启动流程驾驶: 自动走完整流程, 对话中实时查看每步执行">▶ 开始执行</button>`
+    ? `<button class="btn run" id="btn-run" title="启动流程驾驶: 自动走完整流程, 对话中实时查看每步执行">开始执行</button>`
     : `<span class="entry-hint" title="${esc(spec.entry_hint || "")}">${esc(spec.entry_hint || "分析已完成")}</span>`;
 
   main.innerHTML = `
@@ -1744,7 +1741,7 @@ function renderMain() {
         <div class="target" title="${esc(t ? t.target || "" : "")}">${esc(t ? t.target || "" : "")}</div>
       </div>
       <div class="actions">${entry}
-        <button class="btn" id="btn-collab-quick" title="启动协作 worker + 决策规划 Agent（默认开启）">⚡ 自动协作</button>
+        <button class="btn" id="btn-collab-quick" title="启动协作 worker + 决策规划 Agent（默认开启）">自动协作</button>
         <button class="btn" id="btn-orchestrate" title="阶段与 Agent 编排">编排</button>
       </div>
     </div>
@@ -2861,9 +2858,9 @@ async function renderChat() {
               <div class="model-menu" id="model-menu"></div>
             </div>
             <span class="mode-pill on" id="mode-unified"
-                  title="统一驾驶: 直接说需求只做这一件; 说「继续/开始」按流程推进; 随时可打断"><span class="dot"></span>🧭 驾驶</span>
+                  title="统一驾驶: 直接说需求只做这一件; 说「继续/开始」按流程推进; 随时可打断"><span class="dot"></span>驾驶</span>
             <button class="mode-pill perm" id="mode-perm" title="脚本权限: 普通=起草后需人工批准; full=直接执行"></button>
-            <button class="mode-pill cache" id="mode-cache" title="前缀缓存命中率">⚡ 缓存 —</button>
+            <button class="mode-pill cache" id="mode-cache" title="前缀缓存命中率">缓存 —</button>
             <span class="chat-hint" id="chat-hint"></span>
           </div>
           <button class="send-btn" id="chat-send" title="发送 (Ctrl+Enter)">➤</button>
@@ -2963,7 +2960,7 @@ function updatePermPill() {
   if (!p) return;
   const full = S.chat.permission === "full";
   p.classList.toggle("on", full);
-  p.innerHTML = full ? "🛡 full — 脚本直接执行" : "🔒 普通 — 脚本需人工批准";
+  p.innerHTML = full ? "full — 脚本直接执行" : "普通 — 脚本需人工批准";
 }
 
 function updateCachePill() {
@@ -2973,15 +2970,15 @@ function updateCachePill() {
   const last = c.last || null;
   const sums = c.sums || { hit: 0, miss: 0 };
   el.classList.remove("good", "warn", "bad");
-  let text = "⚡ 缓存 —";
+  let text = "缓存 —";
   if (last) {
     if (!last.hit && last.miss) {
       // 一次都没命中: 刚重启/刚压缩/工具定义变了 —— 说"冷启动"比甩个 0% 更有用
-      text = "⚡ 冷启动";
+      text = "冷启动";
       el.classList.add("warn");
     } else if (last.rate != null) {
       const r = Math.round(last.rate);
-      text = `⚡ 缓存 ${r}%`;
+      text = `缓存 ${r}%`;
       // 阈值按"前缀稳定"来定: >=85 正常; 60~85 有东西在改前缀; <60 基本没吃到缓存
       el.classList.add(r >= 85 ? "good" : r >= 60 ? "warn" : "bad");
     }

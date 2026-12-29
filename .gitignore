@@ -31,3 +31,6 @@ rangers-probe-*/
 
 # 单文件打包产物
 dist-onefile/
+
+# 工作区本地记忆/临时数据
+.workbuddy-ai/

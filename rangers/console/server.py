@@ -168,33 +168,35 @@ DASHBOARD_HTML = """<!doctype html>
 <meta charset="utf-8">
 <title>rangers console</title>
 <style>
-  :root { color-scheme: dark; }
-  body { font: 13px/1.5 "Segoe UI", system-ui, sans-serif; margin: 0; background:#111418; color:#d7dde3; }
-  header { padding: 10px 18px; background:#181d23; border-bottom:1px solid #2a313a; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap;}
-  header h1 { font-size:15px; margin:0; color:#7ab0ff; }
-  header .meta { color:#8b95a1; font-size:12px; }
-  main { padding: 14px 18px; display:grid; gap:14px; }
-  section { background:#181d23; border:1px solid #2a313a; border-radius:8px; padding:10px 12px; }
-  section h2 { font-size:12px; margin:0 0 8px; color:#9fb2c8; text-transform:uppercase; letter-spacing:.06em; }
+  :root { color-scheme: light; }
+  body { font: 13px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; margin: 0; background:#F4F2EC; color:#1E2622; }
+  header { padding: 12px 20px; background:#fff; border-bottom:1px solid #DFDCD2; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap;}
+  header h1 { font-size:15px; margin:0; color:#1E2622; letter-spacing:-.01em; }
+  header .meta { color:#8A938C; font-size:12px; }
+  main { padding: 16px 20px; display:grid; gap:14px; }
+  section { background:#fff; border:1px solid #DFDCD2; border-radius:10px; padding:12px 14px; }
+  section h2 { font-size:12px; margin:0 0 10px; color:#4E5A54; letter-spacing:.02em; }
   table { border-collapse:collapse; width:100%; }
-  th, td { text-align:left; padding:3px 8px; border-bottom:1px solid #232a33; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:420px; }
-  th { color:#8b95a1; font-weight:600; }
-  .pill { display:inline-block; padding:0 7px; border-radius:9px; font-size:11px; }
-  .s-done { background:#1d3a25; color:#7fd492; } .s-pending { background:#2b2f22; color:#c9c07a; }
-  .s-claimed,.s-reopened { background:#25304a; color:#8fb4ff; } .s-skipped { background:#333a42; color:#98a2ad; }
-  .sev-critical { background:#4a1d1d; color:#ff9d9d; } .sev-high { background:#4a2d1d; color:#ffb98f; }
-  .sev-medium { background:#453a1d; color:#ffe29d; } .sev-low { background:#28383a; color:#9dd3d8; }
+  th, td { text-align:left; padding:5px 8px; border-bottom:1px solid #EFECE4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:420px; }
+  th { color:#8A938C; font-weight:600; }
+  .pill { display:inline-block; padding:1px 7px; border-radius:6px; font-size:11px; }
+  .s-done { background:#E3F0E8; color:#2F7A57; } .s-pending { background:#F7EEDD; color:#9A641E; }
+  .s-claimed,.s-reopened { background:#E5EDF5; color:#2D5C8A; } .s-skipped { background:#EFECE4; color:#6C756F; }
+  .sev-critical { background:#F7E5E2; color:#B23A38; } .sev-high { background:#F7E9DF; color:#A85A28; }
+  .sev-medium { background:#F7EEDD; color:#9A641E; } .sev-low { background:#E5EDF5; color:#2D5C8A; }
   #grant { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  #grant input, #grant select { background:#111418; color:#d7dde3; border:1px solid #2a313a; border-radius:5px; padding:4px 7px; font-size:12px; }
-  #grant button { background:#25512f; color:#bfe9c6; border:none; border-radius:5px; padding:5px 14px; cursor:pointer; }
-  #grant button:hover { background:#2f683b; }
-  .ok { color:#7fd492; margin-left:8px; }
-  .stats { display:flex; gap:22px; flex-wrap:wrap; color:#aeb9c4; }
-  .stats b { color:#e8edf2; font-size:15px; }
-  .err { color:#ff9d9d; }
-  pre.report { white-space:pre-wrap; max-height:480px; overflow:auto; }
-  nav button { background:none; border:1px solid #2a313a; color:#8b95a1; border-radius:5px; padding:3px 10px; cursor:pointer; font-size:12px; }
-  nav button.on { color:#7ab0ff; border-color:#33507a; }
+  #grant input, #grant select { background:#FBFAF6; color:#1E2622; border:1px solid #DFDCD2; border-radius:6px; padding:5px 8px; font-size:12px; }
+  #grant button { background:#1F5D46; color:#fff; border:none; border-radius:6px; padding:6px 14px; cursor:pointer; }
+  #grant button:hover { background:#174A37; }
+  .ok { color:#2F7A57; margin-left:8px; }
+  .stats { display:flex; gap:22px; flex-wrap:wrap; color:#4E5A54; }
+  .stats b { color:#1E2622; font-size:15px; }
+  .err { color:#B23A38; }
+  pre.report { white-space:pre-wrap; max-height:480px; overflow:auto; background:#F3F1EA; border:1px solid #DFDCD2; border-radius:8px; padding:12px; }
+  nav { display:flex; gap:4px; }
+  nav button { background:none; border:1px solid #DFDCD2; color:#4E5A54; border-radius:6px; padding:3px 10px; cursor:pointer; font-size:12px; }
+  nav button:hover { background:#E9E6DC; color:#1E2622; }
+  nav button.on { color:#1F5D46; border-color:#1F5D46; background:#E4EEE7; font-weight:600; }
 </style>
 </head>
 <body>
