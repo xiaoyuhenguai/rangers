@@ -1927,7 +1927,7 @@ function updateOverviewDom() {
       const on = f.browser_walk !== false;
       tf.innerHTML = `<div class="ov-tools"><span class="dim">启用工具:</span>
         <label class="tk"><input type="checkbox" data-tk="browser_walk" ${on ? "checked" : ""}>
-        🖥 浏览器走查 — ▶开始执行 前自动让 AI 用真窗口把目标功能过一遍(关掉则纯 HTTP 流程)</label></div>`;
+        浏览器走查 — 开始执行前自动让 AI 用真窗口把目标功能过一遍（关掉则纯 HTTP 流程）</label></div>`;
       const cb = tf.querySelector('[data-tk="browser_walk"]');
       if (cb) cb.addEventListener("change", async () => {
         S.flags = S.flags || {};
